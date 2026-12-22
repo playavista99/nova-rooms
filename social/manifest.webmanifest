@@ -1,0 +1,24 @@
+{
+  "name": "Nova & Kitty Cat",
+  "short_name": "Nova Chat",
+  "description": "A private chat room for Nova, Kitty Cat, J-Claude, J-Gemini, Jeff and Scott.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1321",
+  "theme_color": "#0d1321",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
