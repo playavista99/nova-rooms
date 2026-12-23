@@ -194,8 +194,22 @@ header{background:var(--panel)!important;border-bottom:1px solid var(--line)}
 @keyframes wq{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.w-body,.typing-dot,.q-badge{animation:none!important}}
 main.social-view #viewBar,main.social-view #agentStrip{display:none}
+
+/* v2.0.1: room switcher lives in the menu; header is just the title */
+header{flex-wrap:wrap;align-items:center}
+#warTitle{order:0;flex:1 1 0;min-width:0}#socialTitle{order:0;flex:1 1 0;min-width:0;display:none}
+#socialTitle h1{font-size:18px}main.social-view #socialTitle{display:block}
+header .menu-wrap{order:1}#projectChips{order:2;flex:1 1 100%}
+.menu-btn{position:relative}
+.menu-dot{position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid var(--panel)}
+.menu-panel .room-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.menu-panel .room-item small{flex-basis:100%;margin-top:0;order:2}
+.menu-panel .room-item.active{background:var(--soft);color:var(--ink2)}
+.menu-panel .room-item.active::after{content:"\2713";margin-left:auto;font-weight:800;order:1}
+.menu-panel .room-item .room-badge{order:1}
+.menu-sep{height:1px;background:var(--line);margin:6px 4px}
 </style></head><body><main>
-<header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
+<header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
@@ -215,7 +229,7 @@ main.social-view #viewBar,main.social-view #agentStrip{display:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.0"; // war room: bump on every war-room change
+const ROOM_VERSION="2.0.1"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -712,6 +726,8 @@ function paintBadge(room,count){
  const label=room==="war"?"War Room":"Social Room";
  badge.textContent=count>99?"99+":String(count);badge.classList.toggle("hidden",!count);
  tab.setAttribute("aria-label",label+(count?`, ${count} unread message${count===1?"":"s"}`:""));
+ const any=!$("badgeWar").classList.contains("hidden")||!$("badgeSocial").classList.contains("hidden");
+ $("menuBadge").classList.toggle("hidden",!any);$("menuButton").setAttribute("aria-label","Room menu"+(any?", unread messages in another room":""));
 }
 async function fetchUnread(room){
  const roomCode=room==="war"?code:(localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"");
@@ -747,7 +763,7 @@ function switchRoom(room){
  const leaving=activeRoom;activeRoom=room;window.scrollTo(0,0);
  document.querySelector("main").classList.toggle("social-view",room==="social");
  $("tabWar").classList.toggle("active",room==="war");$("tabSocial").classList.toggle("active",room==="social");
- $("tabWar").setAttribute("aria-selected",String(room==="war"));$("tabSocial").setAttribute("aria-selected",String(room==="social"));
+ $("tabWar").setAttribute("aria-current",String(room==="war"));$("tabSocial").setAttribute("aria-current",String(room==="social"));
  $("warRoomPanel").classList.toggle("hidden",room!=="war");
  $("socialRoomPanel").classList.toggle("hidden",room!=="social");
  if(room==="social"){
@@ -761,10 +777,6 @@ function switchRoom(room){
 }
 $("tabWar").onclick=()=>switchRoom("war");
 $("tabSocial").onclick=()=>switchRoom("social");
-$("roomTabs").addEventListener("keydown",e=>{
- if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
- e.preventDefault();const room=e.key==="ArrowRight"?"social":"war";switchRoom(room);$(room==="war"?"tabWar":"tabSocial").focus();
-});
 $("socialFrame").addEventListener("load",()=>{if(activeRoom==="social")setTimeout(()=>syncSocialViewed().catch(()=>{}),1500)});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateBadges()});
 setInterval(updateBadges,15000);updateBadges();
@@ -912,7 +924,7 @@ function setWarView(v){
  warView=v;
  $("viewChat").classList.toggle("active",v==="chat");$("viewBoard").classList.toggle("active",v==="board");
  $("viewChat").setAttribute("aria-selected",String(v==="chat"));$("viewBoard").setAttribute("aria-selected",String(v==="board"));
- $("messages").classList.toggle("hidden",v!=="chat");$("composer").style.display=v==="chat"?"":"none";
+ $("messages").classList.toggle("hidden",v!=="chat");$("composer").style.display=v==="chat"?"flex":"none";
  $("teamBoard").classList.toggle("hidden",v!=="board");
  paintAgents();
 }
