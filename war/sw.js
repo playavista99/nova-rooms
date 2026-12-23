@@ -1,7 +1,7 @@
 // Jeff's AI War Room service worker.
 // Network-first for the page shell only. Room API and video calls are cross-origin POSTs and are
 // never intercepted or cached, so no messages or codes enter this cache.
-const CACHE = "nova-rooms-war-v5";
+const CACHE = "nova-rooms-war-v6";
 const CACHE_PREFIX = "nova-rooms-war-";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./avatars/nova.png", "./avatars/ollie.png", "./avatars/felix.png", "./avatars/nova.svg", "./avatars/j-claude.svg", "./avatars/j-gemini.svg", "./avatars/jeff.svg", "./avatars/j-grok.svg", "./avatars/j-manus.svg"];
 self.addEventListener("install", event => {
