@@ -132,7 +132,7 @@ header{background:var(--panel)!important;border-bottom:1px solid var(--line)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.0.1"; // bump on every room change
+const ROOM_VERSION="2.0.2"; // bump on every room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -664,17 +664,24 @@ async function refreshApp(){
   if("serviceWorker" in navigator){
    const reg=await navigator.serviceWorker.getRegistration("./");
    if(reg){
-    await reg.update().catch(()=>{});
+    await Promise.race([reg.update().catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
     const w=reg.installing;
     if(w)await new Promise(r=>{w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")r()});setTimeout(r,5000)});
    }
   }
   if(window.caches){for(const k of await caches.keys())if(k.startsWith("nova-rooms-social-"))await caches.delete(k)}
-  await Promise.all(["./","./index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+  await Promise.race([Promise.all(["./","./index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]);
  }catch(e){console.warn(e)}
- location.reload();
+ location.replace(location.pathname+"?refreshed="+Date.now());
 }
 $("refreshApp").onclick=refreshApp;
+/* After a Refresh app, say so, so the tap visibly did something. */
+if(new URLSearchParams(location.search).has("refreshed")){
+ history.replaceState(null,"",location.pathname);
+ const t=document.createElement("div");t.setAttribute("role","status");
+ t.style.cssText="position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99;background:#17233b;color:#fff;padding:10px 16px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap";
+ t.textContent="Refreshed \u2014 Room version "+ROOM_VERSION;document.body.append(t);setTimeout(()=>t.remove(),3500);
+}
 
 
 </script></body></html>
