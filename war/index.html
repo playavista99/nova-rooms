@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Jeff's AI War Room</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow"><title>Jeff's Crew</title>
+<meta name="theme-color" content="#d97757">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="War Room">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Jeff's Crew">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" type="image/png" href="./icon-192.png">
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--panel:#ffffff;--line:#eaecf0;--text:#141a26;--muted:#667085;--accent:#2f6bff;--field:#f2f4f7;--soft:#e9efff;--ink2:#17233b}
@@ -208,8 +208,34 @@ header .menu-wrap{order:1}#projectChips{order:2;flex:1 1 100%}
 .menu-panel .room-item.active::after{content:"\2713";margin-left:auto;font-weight:800;order:1}
 .menu-panel .room-item .room-badge{order:1}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
+
+/* v2.1 Jeff's Crew: banner header, centered title, crew bubble colors, project picker */
+header{background:linear-gradient(100deg,#d97757 0%,#c0567a 30%,#2f6bff 68%,#7c5cff 100%)!important;border-bottom:0!important;position:relative}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(160px 80px at 10% 120%,rgba(255,255,255,.14),transparent 70%),radial-gradient(140px 70px at 85% 0%,rgba(255,255,255,.16),transparent 70%)}
+header>*{position:relative;z-index:1}
+#warTitle{text-align:center;padding-left:42px}#who{display:none}
+#warTitle h1,#socialTitle h1{color:#fff;font-size:22px;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+#socialTitle{text-align:center;padding-left:42px}
+header .menu-btn{background:rgba(255,255,255,.16)!important;color:#fff;border-color:rgba(255,255,255,.3)}
+header .menu-dot{border-color:#fff}
+#projectChips{overflow:visible;position:relative;z-index:30}
+.project-picker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:14px;max-width:100%}
+.project-picker .pp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-picker .pp-caret{font-size:12px;opacity:.85;transition:transform .15s}
+.project-picker[aria-expanded="true"] .pp-caret{transform:rotate(180deg)}
+.project-list{position:absolute;left:1px;top:calc(100% + 6px);z-index:45;min-width:220px;max-width:min(320px,calc(100vw - 28px));max-height:60vh;overflow-y:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,.18);display:flex;flex-direction:column;gap:2px}
+.project-list .project-chip{width:100%;justify-content:space-between;border-radius:10px;padding:11px 12px;background:transparent;color:var(--text);border:0}
+.project-list .project-chip.active{background:var(--soft);color:var(--ink2)}
+.project-list .project-chip.active::after{content:"\2713";font-weight:800}
+.msg[data-sender="J-Claude"]{background:#fdf1ec;border-color:#f3c9b6}.msg[data-sender="J-Claude"] .meta b{color:#c15f3c}
+.msg[data-sender="Nova"]{background:#fff;border-color:#2f6bff}.msg[data-sender="Nova"] .meta b{color:#2f6bff}
+.msg[data-sender="J-Gemini"]{background:#f4f1ff;border-color:#d4c8ff}.msg[data-sender="J-Gemini"] .meta b{color:#6a4cff}
+.msg[data-sender="Jeff"],.msg.mine{background:#17233b;border-color:#17233b;color:#fff}
+.msg[data-sender="Jeff"] .meta,.msg[data-sender="Jeff"] .meta b,.msg.mine .meta,.msg.mine .meta b{color:rgba(255,255,255,.72)}
+.msg.mine .project-label,.msg[data-sender="Jeff"] .project-label{background:rgba(255,255,255,.14);color:#fff}
+.msg.task{background:#fffaeb;border-color:#fdb022;color:var(--text)}.msg.task .meta,.msg.task .meta b{color:var(--muted)}
 </style></head><body><main>
-<header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="refreshApp" type="button" role="menuitem">Refresh app<small>Get the latest version</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
+<header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="refreshApp" type="button" role="menuitem">Refresh app<small>Get the latest version</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's Crew</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
@@ -229,7 +255,7 @@ header .menu-wrap{order:1}#projectChips{order:2;flex:1 1 100%}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.0.2"; // war room: bump on every war-room change
+const ROOM_VERSION="2.1"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -437,7 +463,7 @@ function wireSwipeReply(row,card,sender,projectSlug){
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
  const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;row.dataset.project=m.project_slug||"";
- const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"")+(m.kind==="task"?" task":"");
+ const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"")+(m.kind==="task"?" task":"");d.dataset.sender=m.sender;
  const meta=document.createElement("div");meta.className="meta";
  const b=document.createElement("b");b.textContent=dn(m.sender);
  meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
@@ -469,18 +495,35 @@ async function refreshReads(){
 function destinationProject(){
  return activeProject==="all"?($("projectDestination").value||"general"):activeProject;
 }
+let projectsOpen=false;
 function paintProjects(){
  const nav=$("projectChips");nav.innerHTML="";
  const total=projects.reduce((n,p)=>n+(Number(p.unread)||0),0);
- [{slug:"all",name:"All",unread:total},...projects].forEach(p=>{
-  const b=document.createElement("button");b.type="button";b.className="project-chip"+(activeProject===p.slug?" active":"");
-  b.setAttribute("aria-pressed",String(activeProject===p.slug));
-  b.append(document.createTextNode(p.name));
-  const count=activeProject===p.slug?0:(Number(p.unread)||0);
-  if(count){const badge=document.createElement("span");badge.className="project-badge";badge.textContent=count>99?"99+":String(count);b.append(badge)}
-  b.setAttribute("aria-label",p.name+(count?`, ${count} unread`:""));
-  b.onclick=()=>setProject(p.slug);nav.append(b);
- });
+ const all=[{slug:"all",name:"All projects",unread:total},...projects];
+ const cur=all.find(p=>p.slug===activeProject)||all[0];
+ const elsewhere=activeProject==="all"?0:projects.reduce((n,p)=>n+(p.slug===activeProject?0:(Number(p.unread)||0)),0);
+ const t=document.createElement("button");t.type="button";t.className="project-picker";t.id="projectPicker";
+ t.setAttribute("aria-expanded",String(projectsOpen));t.setAttribute("aria-haspopup","listbox");
+ const nm=document.createElement("span");nm.className="pp-name";nm.textContent=cur.name;t.append(nm);
+ if(elsewhere&&!projectsOpen){const bd=document.createElement("span");bd.className="project-badge";bd.textContent=elsewhere>99?"99+":String(elsewhere);t.append(bd)}
+ const car=document.createElement("span");car.className="pp-caret";car.textContent="▾";t.append(car);
+ t.setAttribute("aria-label","Project: "+cur.name+(elsewhere?`, ${elsewhere} unread in other projects`:"")+". Tap to "+(projectsOpen?"close":"choose"));
+ t.onclick=e=>{e.stopPropagation();projectsOpen=!projectsOpen;paintProjects()};
+ nav.append(t);
+ if(projectsOpen){
+  const list=document.createElement("div");list.className="project-list";list.setAttribute("role","listbox");
+  all.forEach(p=>{
+   const b=document.createElement("button");b.type="button";b.className="project-chip"+(activeProject===p.slug?" active":"");
+   b.setAttribute("role","option");b.setAttribute("aria-selected",String(activeProject===p.slug));
+   b.append(document.createTextNode(p.name));
+   const count=activeProject===p.slug?0:(Number(p.unread)||0);
+   if(count){const badge=document.createElement("span");badge.className="project-badge";badge.textContent=count>99?"99+":String(count);b.append(badge)}
+   b.setAttribute("aria-label",p.name+(count?`, ${count} unread`:""));
+   b.onclick=e=>{e.stopPropagation();projectsOpen=false;if(p.slug===activeProject)paintProjects();else setProject(p.slug)};
+   list.append(b);
+  });
+  nav.append(list);
+ }
  const select=$("projectDestination"), old=select.value||"general";select.innerHTML="";
  projects.forEach(p=>{const o=document.createElement("option");o.value=p.slug;o.textContent=p.name;select.append(o)});
  select.value=projects.some(p=>p.slug===old)?old:"general";
@@ -670,6 +713,9 @@ messageBox.addEventListener("keydown",e=>{
 });
 messageBox.addEventListener("blur",()=>setTimeout(closeMentions,120));
 
+/* Project picker closes on outside tap / Escape */
+document.addEventListener("click",e=>{if(projectsOpen&&!e.target.closest("#projectChips")){projectsOpen=false;paintProjects()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&projectsOpen){projectsOpen=false;paintProjects()}});
 /* Header menu */
 const menuPanel=$("roomMenu"), menuButton=$("menuButton");
 function closeRoomMenu(){menuPanel.classList.add("hidden");menuButton.setAttribute("aria-expanded","false");}
@@ -692,7 +738,7 @@ function installInstructions(){
  if(inApp)return `<p>This app's built-in browser can't add pages to your home screen.</p><ol><li>Tap its <b>⋯</b> menu or Share icon.</li><li>Choose <b>Open in Safari</b> on iPhone or <b>Open in Chrome</b> on Android.</li><li>Tap <b>Install app</b> again there.</li></ol>`;
  if(ios)return `<ol><li>Tap the <b>Share</b> button — the square with an arrow pointing up.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`;
  if(android)return `<ol><li>Tap Chrome's <b>⋮</b> menu.</li><li>Tap <b>Install app</b> — or <b>Add to Home screen</b> if that's what you see.</li><li>Confirm, and the icon lands on your home screen.</li></ol>`;
- return `<ol><li>In Chrome or Edge, click the <b>Install</b> icon at the right end of the address bar, if it is showing.</li><li>Otherwise open the browser menu and choose <b>Install Jeff's AI War Room</b> or <b>Apps → Install this site as an app</b>.</li></ol>`;
+ return `<ol><li>In Chrome or Edge, click the <b>Install</b> icon at the right end of the address bar, if it is showing.</li><li>Otherwise open the browser menu and choose <b>Install Jeff's Crew</b> or <b>Apps → Install this site as an app</b>.</li></ol>`;
 }
 $("installApp").onclick=async()=>{
  if(deferredInstallPrompt){const p=deferredInstallPrompt;deferredInstallPrompt=null;await p.prompt();return;}
@@ -1076,17 +1122,24 @@ async function refreshApp(){
   if("serviceWorker" in navigator){
    const reg=await navigator.serviceWorker.getRegistration("./");
    if(reg){
-    await reg.update().catch(()=>{});
+    await Promise.race([reg.update().catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
     const w=reg.installing;
     if(w)await new Promise(r=>{w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")r()});setTimeout(r,5000)});
    }
   }
   if(window.caches){for(const k of await caches.keys())if(k.startsWith("nova-rooms-war-"))await caches.delete(k)}
-  await Promise.all(["./","./index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+  await Promise.race([Promise.all(["./","./index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]);
  }catch(e){console.warn(e)}
- location.reload();
+ location.replace(location.pathname+"?refreshed="+Date.now());
 }
 $("refreshApp").onclick=refreshApp;
+/* After a Refresh app, say so, so the tap visibly did something. */
+if(new URLSearchParams(location.search).has("refreshed")){
+ history.replaceState(null,"",location.pathname);
+ const t=document.createElement("div");t.setAttribute("role","status");
+ t.style.cssText="position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99;background:#17233b;color:#fff;padding:10px 16px;border-radius:99px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap";
+ t.textContent="Refreshed \u2014 Room version "+ROOM_VERSION;document.body.append(t);setTimeout(()=>t.remove(),3500);
+}
 
 
 </script></body></html>
