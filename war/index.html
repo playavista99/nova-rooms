@@ -209,7 +209,7 @@ header .menu-wrap{order:1}#projectChips{order:2;flex:1 1 100%}
 .menu-panel .room-item .room-badge{order:1}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
 </style></head><body><main>
-<header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
+<header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="refreshApp" type="button" role="menuitem">Refresh app<small>Get the latest version</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
@@ -229,7 +229,7 @@ header .menu-wrap{order:1}#projectChips{order:2;flex:1 1 100%}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.0.1"; // war room: bump on every war-room change
+const ROOM_VERSION="2.0.2"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -1066,5 +1066,27 @@ if(requestedRoom==="social"||requestedRoom==="war"){
 }
 
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(e=>console.warn(e));
+/* Refresh app (v2.0.2): pull the newest published build. Updates the service worker,
+   drops only this room's page-shell caches, re-fetches the page past the HTTP cache, reloads.
+   Never touches localStorage/sessionStorage (invite code + sign-in survive) and never
+   unregisters the worker (push subscriptions live on it). */
+async function refreshApp(){
+ const btn=$("refreshApp");btn.disabled=true;btn.firstChild.textContent="Refreshing…";
+ try{
+  if("serviceWorker" in navigator){
+   const reg=await navigator.serviceWorker.getRegistration("./");
+   if(reg){
+    await reg.update().catch(()=>{});
+    const w=reg.installing;
+    if(w)await new Promise(r=>{w.addEventListener("statechange",()=>{if(w.state==="activated"||w.state==="redundant")r()});setTimeout(r,5000)});
+   }
+  }
+  if(window.caches){for(const k of await caches.keys())if(k.startsWith("nova-rooms-war-"))await caches.delete(k)}
+  await Promise.all(["./","./index.html"].map(u=>fetch(u,{cache:"reload"}).catch(()=>{})));
+ }catch(e){console.warn(e)}
+ location.reload();
+}
+$("refreshApp").onclick=refreshApp;
+
 
 </script></body></html>
