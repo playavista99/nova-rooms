@@ -234,6 +234,16 @@ header .menu-dot{border-color:#fff}
 .msg[data-sender="Jeff"] .meta,.msg[data-sender="Jeff"] .meta b,.msg.mine .meta,.msg.mine .meta b{color:rgba(255,255,255,.72)}
 .msg.mine .project-label,.msg[data-sender="Jeff"] .project-label{background:rgba(255,255,255,.14);color:#fff}
 .msg.task{background:#fffaeb;border-color:#fdb022;color:var(--text)}.msg.task .meta,.msg.task .meta b{color:var(--muted)}
+
+/* v2.2: tap a message to see its time; back-to-back messages from one person are grouped */
+.msg .time{display:none}.msg.show-time .time{display:inline}
+.msg.show-time .meta b::after{content:" \00B7  "}
+.row.cont{margin-top:-8px}
+.row.cont .msg .meta b{display:none}
+.row.cont .msg:not(.show-time) .meta{display:none}
+.row.has-next>.avatar{visibility:hidden}
+.row.has-next .reactions:not(:has(.reaction)){display:none}
+
 </style></head><body><main>
 <header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="refreshApp" type="button" role="menuitem">Refresh app<small>Get the latest version</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's Crew</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
@@ -255,7 +265,7 @@ header .menu-dot{border-color:#fff}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.1"; // war room: bump on every war-room change
+const ROOM_VERSION="2.2"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -466,14 +476,14 @@ function render(m){
  const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"")+(m.kind==="task"?" task":"");d.dataset.sender=m.sender;
  const meta=document.createElement("div");meta.className="meta";
  const b=document.createElement("b");b.textContent=dn(m.sender);
- meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
+ const tm=document.createElement("span");tm.className="time";tm.textContent=new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"});meta.append(b,tm);d.addEventListener("click",e=>{if(e.target.closest("a,button,img,video,input,select"))return;d.classList.toggle("show-time")});
  if(activeProject==="all"&&m.project_name){const pl=document.createElement("span");pl.className="project-label";pl.textContent=m.project_name;meta.append(pl)}
  const body=document.createElement("div");body.textContent=showNames(m.body);
  if(m.kind==="task"){const label=document.createElement("div");label.className="task-label";label.textContent=`TASK #${m.id} → ${dn(m.assignee||"")}`;d.append(meta,label,body);}else d.append(meta,body);
  if(m.attachment_filename){const mt=m.attachment_mime_type||"";d.append(mt.startsWith("image/")?imageBox(m):mt==="video/mp4"?videoBox(m):fileBox(m))}
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
- stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender,m.project_slug);
+ stack.append(d,reactionBar(m.id),receipts);{const prev=$("messages").lastElementChild,t=new Date(m.created_at).getTime();row.dataset.sender=m.sender;row.dataset.t=t;if(prev&&prev.dataset.sender===m.sender&&t-(Number(prev.dataset.t)||0)<600000){row.classList.add("cont");prev.classList.add("has-next")}}row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender,m.project_slug);
  lastId=Math.max(lastId,m.id);
 }
 function paintReads(reads){
