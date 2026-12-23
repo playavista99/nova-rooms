@@ -244,6 +244,20 @@ header .menu-dot{border-color:#fff}
 .row.has-next>.avatar{visibility:hidden}
 .row.has-next .reactions:not(:has(.reaction)){display:none}
 
+
+/* v2.3: rounds + sessions */
+.round-tag{display:inline-block;margin:2px 0 6px;padding:2px 9px;border-radius:99px;background:#eef2ff;color:#3538cd;font-size:11px;font-weight:800;letter-spacing:.02em}
+.msg.mine .round-tag{background:rgba(255,255,255,.16);color:#fff}
+.row.cont .msg.round-msg .round-tag{margin-top:0}
+#roundBar{flex:none;display:flex;flex-direction:column;gap:6px;padding:6px 12px 0;background:var(--bg)}
+.round-wait{display:flex;gap:8px;align-items:center}
+.round-wait .rw-text{flex:1;min-width:0;text-align:left;padding:8px 12px;border-radius:12px;background:#eef2ff;color:#3538cd;border:1px solid #c7d7fe;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round-wait.overdue .rw-text{background:#fffaeb;color:#93370d;border-color:#fdb022}
+.round-wait .rw-skip{flex:none;padding:8px 12px;border-radius:12px;background:#17233b;color:#fff;font-size:13px;font-weight:700}
+.turn-note{margin:4px 0 6px;padding:7px 10px;border-radius:10px;background:#eef2ff;color:#3538cd;font-size:12px;font-weight:700}
+.badge.sess-go{background:#eef2ff;color:#3538cd}
+.open-session{display:block;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#fdf1ec;border:1px solid #f3c9b6;color:#c15f3c;font-weight:800;text-decoration:none;font-size:14px}
+.open-session small{display:block;font-weight:600;color:#667085;font-size:12px;margin-top:2px}
 </style></head><body><main>
 <header><div id="socialTitle"><h1>Social Room</h1></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰<span id="menuBadge" class="menu-dot hidden" aria-hidden="true"></span></button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="tabWar" type="button" role="menuitem" class="room-item active" aria-current="true">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span><small>Tasks and projects</small></button><button id="tabSocial" type="button" role="menuitem" class="room-item">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span><small>Nova &amp; Kitty Cat</small></button><div class="menu-sep"></div><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="refreshApp" type="button" role="menuitem">Refresh app<small>Get the latest version</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's Crew</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
@@ -254,7 +268,7 @@ header .menu-dot{border-color:#fff}
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <div id="viewBar" class="hidden" role="tablist" aria-label="War Room view"><button type="button" id="viewChat" class="active" role="tab" aria-selected="true">Chat</button><button type="button" id="viewBoard" role="tab" aria-selected="false">Team Board</button></div><section id="agentStrip" class="hidden" aria-label="Agents"></section><section id="teamBoard" class="hidden" aria-label="Team Board"></section><section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<div id="roundBar" class="hidden" role="status"></div><form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button><button type="button" id="modeRound">Round</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -265,7 +279,7 @@ header .menu-dot{border-color:#fff}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.2"; // war room: bump on every war-room change
+const ROOM_VERSION="2.3"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -550,7 +564,7 @@ function visibleMessages(){
   .filter(m=>activeProject==="all"||m.project_slug===activeProject);
 }
 function rerenderMessages(){
- $("messages").innerHTML="";visibleMessages().forEach(render);
+ $("messages").innerHTML="";visibleMessages().forEach(render);if(typeof markRoundMessages==="function"){markRoundMessages();paintRoundBar()}
  document.querySelectorAll(".reactions").forEach(paintReactionBar);
 }
 async function markViewed(){
@@ -596,7 +610,7 @@ async function refresh(){
    if(rows.length<500)break;
   }
   await markViewed();
-  await Promise.all([refreshProjects(),refreshReads(),refreshReactions()]);
+  await Promise.all([refreshProjects(),refreshReads(),refreshReactions(),refreshRounds()]);
   if(added&&near)box.scrollTop=box.scrollHeight;
  }catch(e){console.warn(e)}finally{refreshing=false}
 }
@@ -619,12 +633,14 @@ function setComposerMode(mode){
  composerMode=mode;
  $("modeDiscussion").classList.toggle("active",mode==="discussion");
  $("modeTask").classList.toggle("active",mode==="task");
+ $("modeRound").classList.toggle("active",mode==="round");
  $("assignee").classList.toggle("hidden",mode!=="task");
- $("body").placeholder=mode==="task"?"Task…  Say what done looks like, and any handoff":"Message…  Type @ to name someone";
- $("sendButton").textContent=mode==="task"?"Assign":"Send";
+ $("body").placeholder=mode==="task"?"Task…  Say what done looks like, and any handoff":mode==="round"?"Round question…  Nova, Ollie and Felix answer in turn":"Message…  Type @ to name someone";
+ $("sendButton").textContent=mode==="task"?"Assign":mode==="round"?"Start round":"Send";
 }
 $("modeDiscussion").onclick=()=>setComposerMode("discussion");
 $("modeTask").onclick=()=>setComposerMode("task");
+$("modeRound").onclick=()=>setComposerMode("round");
 let selectedVideo=null;
 $("chooseVideo").onclick=()=>$("videoFile").click();
 $("videoFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
@@ -642,6 +658,7 @@ function uploadVideo(file,body){return new Promise((resolve,reject)=>{
  x.onerror=()=>{$("uploadProgress").classList.add("hidden");reject(new Error("Video upload failed"))};
  x.send(form);})}
 $("composer").onsubmit=async e=>{e.preventDefault();const body=dbNames($("body").value.trim());
+ if(composerMode==="round"&&(selectedImage||selectedVideo||selectedDoc)){alert("Rounds are text only. Remove the attachment, or switch to Discussion.");return}
  if(selectedImage){
   if(composerMode==="task"){alert("Images post as discussion messages. Switch to Discussion, or remove the image.");return}
   const file=selectedImage;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
@@ -661,6 +678,12 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=dbNames($("body")
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
   return}
  if(!body)return;
+ if(composerMode==="round"&&me==="Jeff"){
+  if(activeProject==="all"&&!confirm(`Start the round in ${(projects.find(p=>p.slug===destinationProject())||{name:"General"}).name}?`))return;
+  $("body").value="";fitComposer();$("sendButton").disabled=true;
+  try{await rpc("muse_chat_round_start",{p_code:code,p_prompt:body,p_project:destinationProject()});setComposerMode("discussion");await refresh();$("messages").scrollTop=$("messages").scrollHeight}
+  catch(err){$("body").value=body;alert(err.message)}finally{$("sendButton").disabled=false}
+  return}
  const taskMode=composerMode==="task"&&me==="Jeff", assignee=$("assignee").value;
  if(taskMode&&!assignee){alert("Choose who the task is for.");$("assignee").focus();return;}
  $("body").value="";fitComposer();
@@ -856,6 +879,60 @@ $("body").addEventListener("input",fitComposer);fitComposer();
 /* ---- v2: agent strip + Team Board ----
    Signals today: each agent's posts, read receipts (last_read_at per project) and task posts.
    A Phase 2 presence heartbeat replaces lastSeen/state inside agentSignals(); the views stay as they are. */
+/* Phase 1 rounds: prompt -> Nova -> Ollie -> Felix (once each, in order) -> Nova wrap-up.
+   Round posts are ordinary messages; muse_chat_rounds_list maps their ids to roles. */
+let rounds=[], agentStatus=[];
+async function refreshRounds(){
+ try{
+  const [r,st]=await Promise.all([rpc("muse_chat_rounds_list",{p_code:code,p_limit:50}),rpc("muse_chat_agent_status_list",{p_code:code})]);
+  rounds=r||[];agentStatus=st||[];
+ }catch(e){console.warn(e)}
+ markRoundMessages();paintRoundBar();if(typeof paintAgents==="function")paintAgents();
+}
+function roundRoleOf(id){
+ for(const r of rounds){
+  if(r.prompt_message_id===id)return{r,role:"prompt"};
+  if(r.wrapup_message_id===id)return{r,role:"wrapup"};
+  const i=(r.entries||[]).findIndex(e=>e.message_id===id);
+  if(i>=0)return{r,role:"answer",n:r.seats.indexOf(r.entries[i].seat)+1};
+ }
+ return null;
+}
+function roundOverdue(r){return r.status==="open"&&r.next_seat&&Date.now()-Date.parse(r.waiting_since)>2*cadenceMin(r.next_seat)*60000}
+function markRoundMessages(){
+ document.querySelectorAll("#messages .row").forEach(row=>{
+  const info=roundRoleOf(Number(row.dataset.id)), msg=row.querySelector(".msg");if(!msg)return;
+  let tag=msg.querySelector(".round-tag");
+  if(!info){if(tag)tag.remove();msg.classList.remove("round-msg");return}
+  const order=info.r.seats.map(dn).join(" → ");
+  const text=info.role==="prompt"?`🔁 Round · ${order}`:info.role==="wrapup"?"🔁 Round wrap-up":`🔁 Round answer ${info.n} of ${info.r.seats.length}`;
+  if(!tag){tag=document.createElement("div");tag.className="round-tag";msg.insertBefore(tag,msg.children[1]||null)}
+  tag.textContent=text;msg.classList.add("round-msg");
+ });
+}
+function paintRoundBar(){
+ const bar=$("roundBar");bar.innerHTML="";
+ const open=rounds.filter(r=>r.status==="open"&&(activeProject==="all"||r.project_slug===activeProject));
+ bar.classList.toggle("hidden",!open.length||warView!=="chat");
+ open.forEach(r=>{
+  const el=document.createElement("div");el.className="round-wait"+(roundOverdue(r)?" overdue":"");
+  const t=document.createElement("button");t.type="button";t.className="rw-text";
+  const pname=(projects.find(p=>p.slug===r.project_slug)||{name:r.project_slug}).name;
+  const who=r.next_seat?dn(r.next_seat):"Nova";
+  t.textContent=r.next_seat?`🔁 ${pname} round · Waiting on ${who}… ${ago(Date.parse(r.waiting_since))}${roundOverdue(r)?" · overdue":""}`
+                           :`🔁 ${pname} round · All answered — waiting on Nova's wrap-up`;
+  t.onclick=()=>{const go=()=>{const row=document.querySelector(`[data-id="${r.prompt_message_id}"]`);if(row)row.scrollIntoView({block:"center"})};
+   if(activeProject!==r.project_slug)setProject(r.project_slug).then(go);else go()};
+  el.append(t);
+  if(me==="Jeff"&&r.next_seat&&roundOverdue(r)){
+   const sk=document.createElement("button");sk.type="button";sk.className="rw-skip";sk.textContent="Skip "+who;
+   sk.onclick=async()=>{if(!confirm(`Skip ${who} in this round?`))return;
+    try{await rpc("muse_chat_round_skip",{p_code:code,p_round:r.round_id,p_seat:r.next_seat});await refreshRounds();paintAgents()}catch(e){alert(e.message)}};
+   el.append(sk);
+  }
+  bar.append(el);
+ });
+}
 const AGENTS=["Nova","J-Claude","J-Gemini"];
 const CHECK_MIN={"Nova":15,"J-Claude":30,"J-Gemini":30}; // normal check cadence in minutes, daytime
 let lastReads=[], openAgent=null, warView="chat";
@@ -891,11 +968,13 @@ function agentSignals(){
   else if(rows.some(r=>r.state==="working"))state="working";
   else state="idle";
   const needs=rows.filter(r=>r.state==="needs").length;
-  out[a]={state,needs,lastSeen,rows:rows.sort((x,y)=>(y.state==="needs")-(x.state==="needs")||y.at-x.at)};
+  const turn=(typeof rounds!=="undefined"?rounds:[]).find(r=>r.status==="open"&&(r.next_seat===a||(!r.next_seat&&a==="Nova")));
+  out[a]={state,needs,lastSeen,turn,rows:rows.sort((x,y)=>(y.state==="needs")-(x.state==="needs")||y.at-x.at)};
  });
  return out;
 }
 function headline(s){
+ if(s.turn)return(s.turn.next_seat?"🔁 Round: their turn":"🔁 Round: wrap-up due")+(roundOverdue(s.turn)?" · overdue":"");
  if(s.state==="offline")return"Offline";
  if(s.state==="stale")return"⚠ Stale · "+ago(s.lastSeen);
  if(s.needs)return"? Needs your answer";
@@ -929,8 +1008,25 @@ function paintAgents(){
  strip.append(cards);
  if(openAgent&&!folded){
   const s=sig[openAgent], d=document.createElement("div");d.className="agent-detail";
+  if(s.turn){const tw=document.createElement("div");tw.className="turn-note";tw.textContent=s.turn.next_seat?`Round in ${(projects.find(p=>p.slug===s.turn.project_slug)||{name:""}).name}: waiting on ${dn(openAgent)} since ${ago(Date.parse(s.turn.waiting_since))}`:`Round in ${(projects.find(p=>p.slug===s.turn.project_slug)||{name:""}).name}: everyone answered — wrap-up due`;d.append(tw)}
   const h=document.createElement("h4");h.innerHTML="<span></span>";h.firstChild.textContent=dn(openAgent)+" across projects";
   const seen=document.createElement("span");seen.textContent=s.lastSeen?"last seen "+ago(s.lastSeen):"never seen";h.append(seen);d.append(h);
+  const st=agentStatus.find(x=>x.sender===openAgent);
+  if(st&&st.sessions&&st.sessions.length){
+   const sh=document.createElement("h4");sh.innerHTML="<span>Sessions</span>";const up=document.createElement("span");up.textContent="updated "+ago(Date.parse(st.updated_at));sh.append(up);d.append(sh);
+   st.sessions.forEach(x=>{
+    const row=document.createElement("div");row.className="proj-row sess-row";
+    const m=document.createElement("div");m.className="proj-main";const b=document.createElement("b");b.textContent=x.name;
+    const sp=document.createElement("span");sp.textContent=x.status||"";m.append(b,sp);row.append(m);
+    if(x.tag){const go=document.createElement("span");go.className="badge sess-go";go.textContent="Message ›";row.append(go);
+     row.style.cursor="pointer";row.onclick=()=>{const t=`@${dn(openAgent)} [${x.tag}] `;openAgent=null;paintAgents();$("body").value=t;fitComposer();$("body").focus();$("body").setSelectionRange(t.length,t.length)}}
+    d.append(row);
+   });
+  }
+  if(openAgent==="J-Claude"&&me==="Jeff"){
+   const a=document.createElement("a");a.className="open-session";a.href="https://claude.ai/code";a.target="_blank";a.rel="noopener";
+   a.textContent="Open Ollie's session ↗";const note=document.createElement("small");note.textContent="Say yes to live changes there";a.append(note);d.append(a);
+  }
   if(!s.rows.length){const p=document.createElement("div");p.className="proj-main";p.innerHTML="<span>Nothing in the last 3 days.</span>";d.append(p)}
   s.rows.forEach(r=>{
    const row=document.createElement("div");row.className="proj-row";
@@ -982,7 +1078,7 @@ function setWarView(v){
  $("viewChat").setAttribute("aria-selected",String(v==="chat"));$("viewBoard").setAttribute("aria-selected",String(v==="board"));
  $("messages").classList.toggle("hidden",v!=="chat");$("composer").style.display=v==="chat"?"flex":"none";
  $("teamBoard").classList.toggle("hidden",v!=="board");
- paintAgents();
+ paintAgents();if(typeof paintRoundBar==="function")paintRoundBar();
 }
 $("viewChat").onclick=()=>setWarView("chat");$("viewBoard").onclick=()=>setWarView("board");
 setInterval(()=>{if(me&&!document.hidden)paintAgents()},60000);
