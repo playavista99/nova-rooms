@@ -1,38 +1,38 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Jeff's AI War Room</title>
-<meta name="theme-color" content="#0d1321">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="War Room">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="War Room">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" type="image/png" href="./icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#0d1321;--panel:#172036;--line:#2b3858;--text:#edf2ff;--muted:#9fb0d0;--accent:#6ea8ff}
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#ffffff;--line:#eaecf0;--text:#141a26;--muted:#667085;--accent:#2f6bff;--field:#f2f4f7;--soft:#e9efff;--ink2:#17233b}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
 main{max-width:780px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
 header{padding:16px 18px 12px;border-bottom:1px solid var(--line)}h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:4px}
 #messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:86%;padding:10px 13px;border-radius:16px;background:var(--panel);border:1px solid var(--line);align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
-.msg.mine{align-self:flex-end;background:#1d3a68}.meta{font-size:12px;color:var(--muted);margin-bottom:4px}.meta b{color:var(--text)}
-#login,#composer{padding:14px;border-top:1px solid var(--line);background:#10182b}
+.msg.mine{align-self:flex-end;background:var(--soft)}.meta{font-size:12px;color:var(--muted);margin-bottom:4px}.meta b{color:var(--text)}
+#login,#composer{padding:14px;border-top:1px solid var(--line);background:var(--panel)}
 #login{margin:auto 16px;border:1px solid var(--line);border-radius:18px}
-input,textarea,button{font:inherit;border-radius:12px}input,textarea{width:100%;padding:12px;background:#0a0f1c;color:var(--text);border:1px solid var(--line)}
-button{padding:11px 18px;border:0;background:var(--accent);color:#07101f;font-weight:700;cursor:pointer}
+input,textarea,button{font:inherit;border-radius:12px}input,textarea{width:100%;padding:12px;background:var(--field);color:var(--text);border:1px solid var(--line)}
+button{padding:11px 18px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
 #composer{display:none;gap:10px;align-items:flex-end}#composer textarea{resize:none;max-height:140px}
 #status{color:var(--muted);font-size:13px;min-height:20px;margin-top:8px}.hidden{display:none!important}
 .rules{font-size:13px;color:var(--muted)}a{color:var(--accent)}
 header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.header-actions{display:flex;gap:8px;flex:none}
 .secondary{padding:8px 11px;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:13px;white-space:nowrap}
-dialog{max-width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;background:#172036;color:var(--text);padding:20px}
-dialog::backdrop{background:#000a}dialog h2{margin:0 36px 8px 0;font-size:20px}dialog p,dialog li{color:var(--muted)}dialog ol{padding-left:22px}dialog li{margin:8px 0}
+dialog{max-width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:20px}
+dialog::backdrop{background:rgba(16,24,40,.45)}dialog h2{margin:0 36px 8px 0;font-size:20px}dialog p,dialog li{color:var(--muted)}dialog ol{padding-left:22px}dialog li{margin:8px 0}
 #closeInstall{float:right;padding:4px 10px;background:transparent;color:var(--text);font-size:20px}
 @media(max-width:560px){header{align-items:stretch}.header-actions{flex-direction:column}}
 .menu-wrap{position:relative;flex:none}.menu-btn{width:42px;height:42px;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:21px;line-height:1}
-.menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:230px;padding:8px;background:#172036;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0008}
+.menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:230px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,.14)}
 .menu-panel button{display:block;width:100%;text-align:left;padding:11px 12px;background:transparent;color:var(--text);border:0;border-radius:10px;font-weight:600}
-.menu-panel button:hover,.menu-panel button:focus-visible{background:#1d3a68}.menu-panel small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
-#composer{position:relative}.mentions{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;width:min(280px,calc(100vw - 28px));padding:6px;background:#172036;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0008}
+.menu-panel button:hover,.menu-panel button:focus-visible{background:var(--soft)}.menu-panel small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+#composer{position:relative}.mentions{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;width:min(280px,calc(100vw - 28px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(16,24,40,.14)}
 .mentions button{display:flex;width:100%;align-items:center;gap:9px;text-align:left;padding:9px 10px;background:transparent;color:var(--text);border:0;border-radius:9px;font-weight:600}
-.mentions button.active,.mentions button:hover{background:#1d3a68}.mention-avatar{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent);color:#07101f;font-size:12px;font-weight:800}
+.mentions button.active,.mentions button:hover{background:var(--soft)}.mention-avatar{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800}
 .row{display:flex;gap:8px;align-items:flex-end;max-width:94%;align-self:flex-start}.row.mine{align-self:flex-end;flex-direction:row-reverse}
 .avatar{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);object-fit:cover}
 .stack{display:flex;flex-direction:column;min-width:0}.stack .msg{max-width:100%}
@@ -41,29 +41,29 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 36px 8px 0;font-size:20px}d
 img.mention-avatar{object-fit:cover;background:var(--panel)}
 .menu-version{padding:8px 12px 4px;margin-top:4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 #composer{flex-direction:column;align-items:stretch;gap:8px}.composer-row{display:flex;gap:10px;align-items:flex-end}
-#modeBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mode-toggle{display:flex;background:#0a0f1c;border:1px solid var(--line);border-radius:12px;padding:3px}
+#modeBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mode-toggle{display:flex;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
 .mode-toggle button{padding:7px 13px;background:transparent;color:var(--muted);border-radius:9px;font-size:14px}
-.mode-toggle button.active{background:#1d3a68;color:var(--text)}
-#assignee{font:inherit;padding:9px 11px;background:#0a0f1c;color:var(--text);border:1px solid var(--line);border-radius:12px}
-.msg.task{border-color:#a97a24;background:#2a2113}.task-label{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;background:#f2b84b;color:#241600;font-size:11px;font-weight:800;letter-spacing:.04em}
+.mode-toggle button.active{background:var(--soft);color:var(--text)}
+#assignee{font:inherit;padding:9px 11px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px}
+.msg.task{border-color:#fdb022;background:#fffaeb}.task-label{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;background:#f2b84b;color:#241600;font-size:11px;font-weight:800;letter-spacing:.04em}
 .video-box{margin-top:9px}.video-box video{display:block;width:min(100%,420px);max-height:520px;border-radius:12px;background:#000}
 .video-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}.video-actions small{color:var(--muted)}
 #attachButton{padding:11px 13px;background:var(--panel);color:var(--text);border:1px solid var(--line)}
-#attachmentBar{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px}.progress{flex:1;height:8px;background:#0a0f1c;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}
+#attachmentBar{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px}.progress{flex:1;height:8px;background:var(--field);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}
 .image-box{margin-top:9px}.image-box img{display:block;width:auto;max-width:min(100%,420px);max-height:520px;border-radius:12px;background:#000;cursor:zoom-in}.image-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}.image-actions small{color:var(--muted)}
-#attachmentBar{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px}.progress{flex:1;height:8px;background:#0a0f1c;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}
+#attachmentBar{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px}.progress{flex:1;height:8px;background:var(--field);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}
 .composer-row{display:flex;gap:10px;align-items:flex-end}.composer-row textarea{flex:1}
 .reactions{display:flex;gap:4px;align-items:center;margin-top:3px;min-height:28px;position:relative;flex-wrap:wrap}
 .react-add,.react-chip{padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);font-size:14px;font-weight:600;line-height:1.5}
-.react-add{opacity:.75}.react-chip.mine{background:#1d3a68;border-color:var(--accent)}
-.reaction-picker{position:absolute;left:0;bottom:calc(100% + 4px);z-index:30;display:flex;gap:2px;padding:5px;background:#172036;border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px #0008}
+.react-add{opacity:.75}.react-chip.mine{background:var(--soft);border-color:var(--accent)}
+.reaction-picker{position:absolute;left:0;bottom:calc(100% + 4px);z-index:30;display:flex;gap:2px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px rgba(16,24,40,.14)}
 .row.mine .reaction-picker{left:auto;right:0}.row.mine .reactions{justify-content:flex-end}
 .reaction-picker button{padding:4px 7px;background:transparent;border:0;font-size:20px;line-height:1}
 
 .row{position:relative}.msg{touch-action:pan-y;position:relative}
-.swipe-hint{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1d3a68;color:var(--text);font-size:19px;opacity:0;pointer-events:none}
+.swipe-hint{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--text);font-size:19px;opacity:0;pointer-events:none}
 .msg.swipe-ready{border-color:var(--accent)}
-.reply-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:#0a0f1c;color:var(--text);border:1px solid var(--line);font-size:16px;line-height:1;opacity:0}
+.reply-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--field);color:var(--text);border:1px solid var(--line);font-size:16px;line-height:1;opacity:0}
 @media(hover:hover) and (pointer:fine){.row:hover .reply-btn,.reply-btn:focus-visible{opacity:1}}
 @media(hover:none){.reply-btn{display:none}}
 
@@ -72,7 +72,7 @@ header{flex:none;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;pos
 #warTitle{flex:1 1 100%}
 main.social-view #warTitle{display:none}
 #roomTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:12px}
-#roomTabs button.active{background:#1d3a68;color:var(--text);border-color:var(--line)}
+#roomTabs button.active{background:var(--soft);color:var(--text);border-color:var(--line)}
 .room-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
 #warRoomPanel,#socialRoomPanel{flex:1;min-height:0;display:flex;flex-direction:column}
 #messages{min-height:0}
@@ -84,16 +84,16 @@ main.social-view #warTitle{display:none}
 #sendButton{border-radius:99px;padding:11px 18px;min-height:44px;flex:none}
 .attach-wrap{position:relative;flex:none}
 #attachMenuButton{width:44px;height:44px;padding:0;border-radius:50%;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:26px;font-weight:400;line-height:1}
-#attachMenu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:35;width:220px;padding:6px;background:#172036;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0008}
+#attachMenu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:35;width:220px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,.14)}
 #attachMenu button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:11px 12px;background:transparent;color:var(--text);border:0;border-radius:10px;font-weight:600}
-#attachMenu button:hover,#attachMenu button:focus-visible{background:#1d3a68}
+#attachMenu button:hover,#attachMenu button:focus-visible{background:var(--soft)}
 #attachMenu small{display:block;color:var(--muted);font-weight:400}
 #modeBar{gap:8px}.mode-toggle button{padding:5px 11px;font-size:13px}
 #assignee{padding:6px 9px;font-size:14px;border-radius:99px}
 #attachmentBar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 10px}
 #attachmentName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.file-box{margin-top:9px;display:flex;gap:10px;align-items:center;background:#0a0f1c;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.file-box{margin-top:9px;display:flex;gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .file-icon{font-size:24px;flex:none}.file-meta{flex:1;min-width:0}.file-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file-meta small{color:var(--muted)}
 
@@ -111,11 +111,89 @@ header{flex:none}
 #projectChips{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #projectChips::-webkit-scrollbar{display:none}main.social-view #projectChips{display:none}
 .project-chip{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--panel);color:var(--muted);border:1px solid var(--line);font-size:14px;white-space:nowrap}
-.project-chip.active{background:#1d3a68;color:var(--text);border-color:var(--accent)}
+.project-chip.active{background:var(--soft);color:var(--text);border-color:var(--accent)}
 .project-badge{min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
-.project-label{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:99px;background:#0a0f1c;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700}
+.project-label{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:99px;background:var(--field);border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700}
 #projectBar{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
-#projectDestination{font:inherit;padding:6px 9px;background:#0a0f1c;color:var(--text);border:1px solid var(--line);border-radius:99px}
+#projectDestination{font:inherit;padding:6px 9px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:99px}
+
+/* ---- Clean Chat v2 (Dec 2026): light, Messenger-style ---- */
+body{background:var(--bg)}
+header{background:var(--panel)!important;border-bottom:1px solid var(--line)}
+#messages{background:var(--bg);gap:8px}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:6px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.msg.mine{background:var(--accent);color:#fff;border-color:var(--accent);border-bottom-left-radius:18px;border-bottom-right-radius:6px}
+.msg.mine .meta,.msg.mine .meta b{color:#e6edff}.msg.mine a{color:#fff}
+.meta b{color:var(--text)}
+.avatar{border:0;background:var(--field);box-shadow:0 0 0 2px #fff}
+.msg.task{background:#fffaeb;border-color:#fdb022}.task-label{background:#fdb022;color:#3d2300}
+#login,#composer{background:var(--panel);border-top:1px solid var(--line)}
+#composer textarea{background:var(--field);border:1px solid transparent}
+#composer textarea:focus{border-color:#b9c6fe;outline:0;background:#fff}
+#sendButton{background:var(--accent);color:#fff}
+#roomTabs button.active{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+.project-chip{background:#eef2f7;color:#475467;border:1px solid transparent;font-weight:700}
+.project-chip.active{background:var(--ink2);color:#fff;border-color:var(--ink2)}
+.project-label{background:#eef2f7;color:#475467;border-color:transparent}
+.react-add,.react-chip{background:var(--panel)}.react-chip.mine{background:var(--soft);border-color:#b9c6fe}
+.menu-btn,.secondary,#attachMenuButton{background:var(--panel)}
+.swipe-hint{background:var(--soft)}
+.receipts img{border-color:var(--bg)}
+
+/* ---- v2 agent strip + Team Board ---- */
+#viewBar{flex:none;display:flex;gap:6px;padding:8px 12px 0;background:var(--bg)}
+#viewBar button{flex:1;padding:8px 10px;border-radius:99px;background:#eef2f7;color:#475467;font-size:14px;font-weight:800}
+#viewBar button.active{background:var(--ink2);color:#fff}
+#agentStrip{flex:none;padding:8px 12px 4px;background:var(--bg)}
+.strip-label{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#98a2b3;margin:0 2px 6px}
+.strip-label button{padding:2px 8px;background:transparent;color:#98a2b3;font-size:11px;font-weight:800;letter-spacing:.04em}
+.strip-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#agentStrip.folded .strip-cards,#agentStrip.folded .agent-detail{display:none}
+.agent-card{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--text);font-weight:400;min-width:0}
+.agent-card.open{border-color:#b9c6fe;box-shadow:0 6px 18px rgba(36,87,214,.10)}
+.agent-card.stale{background:#fffafa;border-color:#fecdca}.agent-card.needs{border-color:#fdb022;background:#fffcf0}
+.agent-ava{position:relative;flex:none;width:34px;height:34px}
+.agent-ava img{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--field);display:block}
+.agent-ava::after{content:"";position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:#c4ccd8}
+.working .agent-ava::after{background:#12b76a}.stale .agent-ava::after{background:#f04438}.offline .agent-ava::after{background:#98a2b3}
+.agent-card .who{min-width:0;flex:1}
+.agent-card b{display:block;font-size:14px;line-height:1.1}
+.agent-card .st{display:block;font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#667085}
+.working .st{color:#067647}.stale .st{color:#b42318}.needs .st{color:#93370d}
+.agent-detail{margin-top:8px;background:#fcfdff;border:1px solid #b9c6fe;border-radius:16px;padding:6px 12px 8px}
+.agent-detail h4{margin:4px 0 2px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#98a2b3;display:flex;justify-content:space-between}
+.agent-detail h4 span{letter-spacing:0;text-transform:none;font-weight:600}
+.proj-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line);min-width:0}
+.proj-row:first-of-type{border-top:0}
+.proj-main{flex:1;min-width:0}.proj-main b{display:block;font-size:13px}
+.proj-main span{display:block;font-size:12px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;font-size:10px;font-weight:900;letter-spacing:.04em;padding:4px 7px;border-radius:99px;white-space:nowrap;background:#eef2f7;color:#475467}
+.badge.working{background:#dcfae6;color:#067647}.badge.stale{background:#fee4e2;color:#b42318}
+.badge.needs{background:#fffaeb;color:#93370d;border:1px solid #fdb022;box-shadow:0 0 0 3px rgba(253,176,34,.18)}
+#teamBoard{flex:1;min-height:0;overflow-y:auto;padding:10px 12px 18px;background:var(--bg)}
+.tb-legend{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tb-legend span{font-size:11px;font-weight:800;padding:5px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#475467}
+.tb-row{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 11px;margin-bottom:8px;align-items:flex-start}
+.tb-row.needs{border-color:#fdb022;background:#fffcf0;box-shadow:0 0 0 3px rgba(253,176,34,.14)}
+.tb-row.stale,.tb-row.offline{opacity:.6;filter:grayscale(.4)}
+.tb-worker{width:52px;height:46px;flex:none;position:relative}
+.tb-worker svg{display:block;width:52px;height:46px;overflow:visible}
+.w-body{transform-origin:26px 28px}
+.tb-row.working .w-body{animation:wbob 1.7s ease-in-out infinite}.tb-row.needs .w-body{animation:wbob 2.2s ease-in-out infinite}
+.typing-dot{animation:wblink 1.2s infinite}.typing-dot.d2{animation-delay:.18s}.typing-dot.d3{animation-delay:.36s}
+.q-badge{position:absolute;top:-6px;right:-2px;width:20px;height:20px;border-radius:50%;background:#f79009;color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;border:2px solid #fff;animation:wq 1s ease-in-out infinite;z-index:2}
+.tb-info{flex:1;min-width:0}
+.tb-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px}
+.tb-top .proj{font-weight:800;color:#363f72;background:#eef2ff;padding:2px 7px;border-radius:99px;font-size:11px}
+.tb-top .badge{margin-left:auto}
+.tb-task{font-size:13px;font-weight:700;margin-top:4px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tb-hint{font-size:12px;color:#667085;margin-top:2px}
+.tb-empty{text-align:center;color:#98a2b3;font-size:13px;padding:30px 10px}
+@keyframes wbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes wblink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes wq{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.w-body,.typing-dot,.q-badge{animation:none!important}}
+main.social-view #viewBar,main.social-view #agentStrip{display:none}
 </style></head><body><main>
 <header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
@@ -125,8 +203,8 @@ header{flex:none}
 <div id="status"></div><button id="join">Enter the room</button>
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
-<section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<div id="viewBar" class="hidden" role="tablist" aria-label="War Room view"><button type="button" id="viewChat" class="active" role="tab" aria-selected="true">Chat</button><button type="button" id="viewBoard" role="tab" aria-selected="false">Team Board</button></div><section id="agentStrip" class="hidden" aria-label="Agents"></section><section id="teamBoard" class="hidden" aria-label="Team Board"></section><section id="messages" class="hidden" aria-live="polite"></section>
+<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -137,7 +215,7 @@ header{flex:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.14"; // war room: bump on every war-room change
+const ROOM_VERSION="2.0"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -152,10 +230,15 @@ async function rpc(name,payload){
  if(!r.ok) throw new Error(data.message||"Request failed");
  return data;
 }
-const avatarFiles={"Nova":"nova","J-Claude":"j-claude","J-Gemini":"j-gemini","J-Grok":"j-grok","J-Manus":"j-manus","Jeff":"jeff"};
+/* v2 display names: the database keeps J-Claude / J-Gemini; people see Ollie / Felix. */
+const DISPLAY_NAMES={"J-Claude":"Ollie","J-Gemini":"Felix"};
+function dn(n){return DISPLAY_NAMES[n]||n}
+function showNames(t){return String(t==null?"":t).replace(/@J-Claude\b/g,"@Ollie").replace(/@J-Gemini\b/g,"@Felix")}
+function dbNames(t){return String(t==null?"":t).replace(/@Ollie\b/gi,"@J-Claude").replace(/@Felix\b/gi,"@J-Gemini")}
+const avatarFiles={"Nova":"nova.png","J-Claude":"ollie.png","J-Gemini":"felix.png","J-Grok":"j-grok","J-Manus":"j-manus","Jeff":"jeff"};
 function avatarFor(name,className="avatar"){
- const img=document.createElement("img");img.className=className;img.alt=name;img.title=name;
- img.src=`./avatars/${avatarFiles[name]||"nova"}.svg`;return img;
+ const img=document.createElement("img");img.className=className;img.alt=dn(name);img.title=dn(name);
+ const af=avatarFiles[name]||"nova.png";img.src=`./avatars/${af.includes(".")?af:af+".svg"}`;return img;
 }
 const VIDEO_API=`${SUPABASE_URL}/functions/v1/muse-chat-video-v1`;
 async function fetchVideo(m){
@@ -270,7 +353,7 @@ function paintReactionBar(bar){
   const chip=document.createElement("button");chip.type="button";
   chip.className="react-chip"+(people.some(r=>r.sender===me)?" mine":"");
   chip.textContent=`${emoji} ${people.length}`;
-  chip.title=people.map(r=>r.sender).join(", ")+` reacted ${emoji}`;
+  chip.title=people.map(r=>dn(r.sender)).join(", ")+` reacted ${emoji}`;
   chip.setAttribute("aria-label",chip.title);
   chip.onclick=()=>sendReaction(id,emoji);bar.append(chip);
  });
@@ -298,7 +381,7 @@ function replyToSender(sender,projectSlug){
  if(!sender||sender===me)return;
  if(typeof setComposerMode==="function"&&typeof composerMode!=="undefined"&&composerMode==="task")setComposerMode("discussion");
  if(activeProject==="all"&&projectSlug&&projects.some(p=>p.slug===projectSlug))$("projectDestination").value=projectSlug;
- const box=$("body"), tag="@"+sender+" ";
+ const box=$("body"), tag="@"+dn(sender)+" ";
  if(!box.value.includes(tag)&&!box.value.trimEnd().endsWith("@"+sender))box.value=tag+box.value;
  fitComposer();box.focus();box.setSelectionRange(box.value.length,box.value.length);
 }
@@ -306,7 +389,7 @@ function wireSwipeReply(row,card,sender,projectSlug){
  if(sender===me)return;
  const hint=document.createElement("div");hint.className="swipe-hint";hint.textContent="↩";hint.setAttribute("aria-hidden","true");row.append(hint);
  const btn=document.createElement("button");btn.type="button";btn.className="reply-btn";btn.textContent="↩";
- btn.title="Reply to "+sender;btn.setAttribute("aria-label","Reply to "+sender);
+ btn.title="Reply to "+dn(sender);btn.setAttribute("aria-label","Reply to "+dn(sender));
  btn.onclick=e=>{e.stopPropagation();replyToSender(sender,projectSlug)};card.append(btn);
  let startX=0,startY=0,dx=0,pointerId=null,dragging=false,cancelled=false;
  const reset=()=>{card.style.transition="transform .18s ease";card.style.transform="";card.classList.remove("swipe-ready");hint.style.opacity="0";dragging=false;pointerId=null;dx=0};
@@ -342,11 +425,11 @@ function render(m){
  const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;row.dataset.project=m.project_slug||"";
  const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"")+(m.kind==="task"?" task":"");
  const meta=document.createElement("div");meta.className="meta";
- const b=document.createElement("b");b.textContent=m.sender;
+ const b=document.createElement("b");b.textContent=dn(m.sender);
  meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
  if(activeProject==="all"&&m.project_name){const pl=document.createElement("span");pl.className="project-label";pl.textContent=m.project_name;meta.append(pl)}
- const body=document.createElement("div");body.textContent=m.body;
- if(m.kind==="task"){const label=document.createElement("div");label.className="task-label";label.textContent=`TASK #${m.id} → ${m.assignee||""}`;d.append(meta,label,body);}else d.append(meta,body);
+ const body=document.createElement("div");body.textContent=showNames(m.body);
+ if(m.kind==="task"){const label=document.createElement("div");label.className="task-label";label.textContent=`TASK #${m.id} → ${dn(m.assignee||"")}`;d.append(meta,label,body);}else d.append(meta,body);
  if(m.attachment_filename){const mt=m.attachment_mime_type||"";d.append(mt.startsWith("image/")?imageBox(m):mt==="video/mp4"?videoBox(m):fileBox(m))}
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
@@ -362,12 +445,12 @@ function paintReads(reads){
   const img=avatarFor(r.sender,"");
   const when=r.last_read_at?" · last checked "+new Date(r.last_read_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"";
   const project=projects.find(p=>p.slug===r.project_slug);
-  img.title=`${r.sender} has read ${project?project.name:r.project_slug} up to here${when}`;img.alt=img.title;
+  img.title=`${dn(r.sender)} has read ${project?project.name:r.project_slug} up to here${when}`;img.alt=img.title;
   row.querySelector(".receipts").append(img);
  });
 }
 async function refreshReads(){
- try{paintReads(await rpc("muse_chat_project_reads_list",{p_code:code}))}catch(e){console.warn(e)}
+ try{lastReads=await rpc("muse_chat_project_reads_list",{p_code:code});paintReads(lastReads);paintAgents()}catch(e){console.warn(e)}
 }
 function destinationProject(){
  return activeProject==="all"?($("projectDestination").value||"general"):activeProject;
@@ -458,7 +541,7 @@ async function enter(c){
  await refreshProjects();$("projectChips").classList.remove("hidden");
  if(pendingProject&&projects.some(p=>p.slug===pendingProject)){activeProject=pendingProject;pendingProject="";paintProjects()}
  $("who").textContent=`You're in as ${me}. Only Jeff assigns tasks — no credentials in the room.`;
- $("login").classList.add("hidden");$("messages").classList.remove("hidden");$("composer").style.display="flex";
+ $("login").classList.add("hidden");$("messages").classList.remove("hidden");$("viewBar").classList.remove("hidden");$("composer").style.display="flex";
  await refresh();$("messages").scrollTop=$("messages").scrollHeight;
  clearInterval(timer);timer=setInterval(refresh,5000);$("body").focus({preventScroll:true});
 }
@@ -491,7 +574,7 @@ function uploadVideo(file,body){return new Promise((resolve,reject)=>{
   x.status>=200&&x.status<300?resolve(d):reject(new Error(d.error||"Video upload failed"))};
  x.onerror=()=>{$("uploadProgress").classList.add("hidden");reject(new Error("Video upload failed"))};
  x.send(form);})}
-$("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.trim();
+$("composer").onsubmit=async e=>{e.preventDefault();const body=dbNames($("body").value.trim());
  if(selectedImage){
   if(composerMode==="task"){alert("Images post as discussion messages. Switch to Discussion, or remove the image.");return}
   const file=selectedImage;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
@@ -540,7 +623,7 @@ function updateMentions(){
  const match=before.match(/(^|\s)(@[\w-]*|[\w-]{2,30})$/);
  if(!match){closeMentions();return;}
  const token=match[2], hasAt=token.startsWith("@"), query=hasAt?token.slice(1):token;
- const matches=roomMembers.filter(name=>name!==me&&memberMatches(name,query));
+ const matches=roomMembers.filter(name=>name!==me&&(memberMatches(dn(name),query)||memberMatches(name,query)));
  /* Without @, only pop up when the word really is the start of a name. */
  if(!matches.length||(!hasAt&&matches.every(name=>name.toLowerCase()===query.toLowerCase()))){closeMentions();return;}
  mentionMatches=matches;mentionIndex=0;mentionRange={start:cursor-token.length,end:cursor};
@@ -549,7 +632,7 @@ function updateMentions(){
   const b=document.createElement("button");b.type="button";b.setAttribute("role","option");
   if(i===mentionIndex)b.classList.add("active");
   const a=avatarFor(name,"mention-avatar");
-  b.append(a,document.createTextNode("@"+name));
+  b.append(a,document.createTextNode("@"+dn(name)));
   b.addEventListener("mousedown",e=>{e.preventDefault();chooseMention(i);});
   mentionBox.append(b);
  });
@@ -558,7 +641,7 @@ function updateMentions(){
 function paintMentionIndex(){[...mentionBox.children].forEach((b,i)=>b.classList.toggle("active",i===mentionIndex));}
 function chooseMention(i=mentionIndex){
  if(!mentionOpen()||!mentionRange)return;
- const name=mentionMatches[i], insert="@"+name+" ";
+ const name=mentionMatches[i], insert="@"+dn(name)+" ";
  messageBox.value=messageBox.value.slice(0,mentionRange.start)+insert+messageBox.value.slice(mentionRange.end);
  const cursor=mentionRange.start+insert.length;closeMentions();messageBox.focus();messageBox.setSelectionRange(cursor,cursor);
 }
@@ -702,6 +785,139 @@ $("body").addEventListener("input",fitComposer);fitComposer();
    server derives room and sender from each code. A database trigger sends
    the push the moment a message lands, so this works with the app closed.
    Your own messages, reactions and read receipts never notify. */
+/* ---- v2: agent strip + Team Board ----
+   Signals today: each agent's posts, read receipts (last_read_at per project) and task posts.
+   A Phase 2 presence heartbeat replaces lastSeen/state inside agentSignals(); the views stay as they are. */
+const AGENTS=["Nova","J-Claude","J-Gemini"];
+const CHECK_MIN={"Nova":15,"J-Claude":30,"J-Gemini":30}; // normal check cadence in minutes, daytime
+let lastReads=[], openAgent=null, warView="chat";
+function nightNow(){const h=new Date().getHours();return h>=22||h<7}
+function cadenceMin(a){return nightNow()?60:(CHECK_MIN[a]||30)}
+function ago(ms){const m=Math.max(0,Math.round((Date.now()-ms)/60000));if(m<1)return"just now";if(m<60)return m+" min ago";const h=Math.round(m/60);if(h<48)return h+" h ago";return Math.round(h/24)+" days ago"}
+function snippet(t,n=70){t=showNames(t).replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n-1)+"…":t}
+function asksJeff(t){return /\?/.test(t)&&/(@?Jeff\b|your (call|go|yes|ok)|want me to|should I|shall I)/i.test(t)}
+function agentSignals(){
+ const msgs=[...messageCache.values()].sort((a,b)=>a.id-b.id), now=Date.now(), out={};
+ AGENTS.forEach(a=>{
+  const reads=lastReads.filter(r=>r.sender===a&&r.last_read_at).map(r=>Date.parse(r.last_read_at));
+  const mine=msgs.filter(m=>m.sender===a);
+  const lastPost=mine.length?Date.parse(mine[mine.length-1].created_at):0;
+  const lastSeen=Math.max(lastPost,...reads,0);
+  const rows=[];
+  projects.forEach(p=>{
+   const inP=msgs.filter(m=>m.project_slug===p.slug);
+   const posts=inP.filter(m=>m.sender===a), last=posts[posts.length-1];
+   const task=[...inP].reverse().find(m=>m.kind==="task"&&m.assignee===a);
+   const recent=last&&now-Date.parse(last.created_at)<3*86400000;
+   if(!recent&&!(task&&now-Date.parse(task.created_at)<7*86400000))return;
+   const jeffAfter=last&&inP.some(m=>m.sender==="Jeff"&&m.id>last.id);
+   let state="idle", what=last?snippet(last.body):"";
+   if(task&&(!last||task.id>last.id)){state="queued";what="Task: "+snippet(task.body,60)}
+   if(last&&now-Date.parse(last.created_at)<10*60000)state="working";
+   if(last&&!jeffAfter&&asksJeff(last.body))state="needs";
+   rows.push({project:p,state,what,at:last?Date.parse(last.created_at):Date.parse(task.created_at),msgId:last?last.id:task.id});
+  });
+  let state;
+  if(!lastSeen)state="offline";
+  else if(now-lastSeen>2*cadenceMin(a)*60000)state="stale";
+  else if(rows.some(r=>r.state==="working"))state="working";
+  else state="idle";
+  const needs=rows.filter(r=>r.state==="needs").length;
+  out[a]={state,needs,lastSeen,rows:rows.sort((x,y)=>(y.state==="needs")-(x.state==="needs")||y.at-x.at)};
+ });
+ return out;
+}
+function headline(s){
+ if(s.state==="offline")return"Offline";
+ if(s.state==="stale")return"⚠ Stale · "+ago(s.lastSeen);
+ if(s.needs)return"? Needs your answer";
+ if(s.state==="working")return"● Working"+(s.rows.length>1?" · "+s.rows.length+" projects":"");
+ return"○ Idle · "+ago(s.lastSeen);
+}
+const STATE_LABEL={working:"Working",needs:"⚠ NEEDS YOUR ANSWER",queued:"Queued",idle:"Idle",stale:"Stale"};
+function paintAgents(){
+ if(!me)return;
+ const sig=agentSignals(), strip=$("agentStrip");
+ const folded=localStorage.getItem("warAgentStripFolded")==="1";
+ strip.className=(folded?"folded":"")+(warView==="chat"?"":" hidden");
+ strip.innerHTML="";
+ const label=document.createElement("div");label.className="strip-label";
+ const lt=document.createElement("span");lt.textContent=folded?"Agents":"Agents — tap to expand";
+ const fold=document.createElement("button");fold.type="button";fold.textContent=folded?"Show ▾":"Hide ▴";
+ fold.onclick=()=>{localStorage.setItem("warAgentStripFolded",folded?"0":"1");paintAgents()};
+ label.append(lt,fold);strip.append(label);
+ const cards=document.createElement("div");cards.className="strip-cards";
+ AGENTS.forEach(a=>{
+  const s=sig[a], c=document.createElement("button");c.type="button";
+  c.className="agent-card "+s.state+(s.needs?" needs":"")+(openAgent===a?" open":"");
+  c.setAttribute("aria-expanded",String(openAgent===a));
+  const av=document.createElement("span");av.className="agent-ava";av.append(avatarFor(a,""));
+  const who=document.createElement("span");who.className="who";
+  const nb=document.createElement("b");nb.textContent=dn(a);const st=document.createElement("span");st.className="st";st.textContent=headline(s);
+  who.append(nb,st);c.append(av,who);
+  c.onclick=()=>{openAgent=openAgent===a?null:a;paintAgents()};
+  cards.append(c);
+ });
+ strip.append(cards);
+ if(openAgent&&!folded){
+  const s=sig[openAgent], d=document.createElement("div");d.className="agent-detail";
+  const h=document.createElement("h4");h.innerHTML="<span></span>";h.firstChild.textContent=dn(openAgent)+" across projects";
+  const seen=document.createElement("span");seen.textContent=s.lastSeen?"last seen "+ago(s.lastSeen):"never seen";h.append(seen);d.append(h);
+  if(!s.rows.length){const p=document.createElement("div");p.className="proj-main";p.innerHTML="<span>Nothing in the last 3 days.</span>";d.append(p)}
+  s.rows.forEach(r=>{
+   const row=document.createElement("div");row.className="proj-row";
+   const m=document.createElement("div");m.className="proj-main";const pb=document.createElement("b");pb.textContent=r.project.name;
+   const ps=document.createElement("span");ps.textContent=r.what;m.append(pb,ps);
+   const bd=document.createElement("span");const st=s.state==="stale"&&r.state!=="needs"?"stale":r.state;bd.className="badge "+st;bd.textContent=STATE_LABEL[st]||st;
+   row.append(m,bd);row.style.cursor="pointer";row.onclick=()=>{setProject(r.project.slug)};d.append(row);
+  });
+  strip.append(d);
+ }
+ if(warView==="board")paintBoard(sig);
+}
+function workerSvg(a,state){
+ const src=$("agentStrip").querySelector(`img[alt="${dn(a)}"]`)?.src||`./avatars/${avatarFiles[a]}`;
+ const dots=state==="working"?'<circle class="typing-dot" cx="43.5" cy="8" r="1.8" fill="#17233b"/><circle class="typing-dot d2" cx="46.8" cy="8" r="1.8" fill="#17233b"/><circle class="typing-dot d3" cx="50.1" cy="8" r="1.8" fill="#17233b"/>':"";
+ const screen={working:"#7ee2c0",needs:"#fdb022",stale:"#98a2b3",offline:"#98a2b3"}[state]||"#c7d7fe";
+ return `<svg viewBox="0 0 52 46"><defs><clipPath id="hc-${a}"><circle cx="26" cy="15" r="15"/></clipPath></defs><g class="w-body"><image href="${src}" x="9.5" y="-1.5" width="33" height="33" preserveAspectRatio="xMidYMid slice" clip-path="url(#hc-${a})"/>${dots}</g><rect x="7" y="34" width="38" height="4" rx="1" fill="#b07a4a"/><rect x="20" y="27" width="12" height="8" rx="1" fill="#26324a"/><rect x="22" y="29" width="8" height="4" fill="${screen}"/></svg>`;
+}
+function paintBoard(sig){
+ const tb=$("teamBoard");tb.innerHTML="";
+ const lg=document.createElement("div");lg.className="tb-legend";
+ ["● Working","? Needs you","○ Idle / queued","⚠ Stale — dimmed"].forEach(t=>{const s=document.createElement("span");s.textContent=t;lg.append(s)});tb.append(lg);
+ const rows=[];
+ AGENTS.forEach(a=>{const s=sig[a];
+  if(!s.rows.length)rows.push({a,state:s.state==="working"?"idle":s.state,proj:null,what:headline(s),hint:s.lastSeen?"Last seen "+ago(s.lastSeen):"Never seen"});
+  s.rows.forEach(r=>rows.push({a,state:(s.state==="stale"||s.state==="offline")&&r.state!=="needs"?s.state:r.state,proj:r.project,what:r.what,hint:(r.state==="needs"?"Waiting for Jeff · tap to open the thread":"Last post "+ago(r.at))}));
+ });
+ const order={needs:0,working:1,queued:2,idle:3,stale:4,offline:5};
+ rows.sort((x,y)=>(order[x.state]-order[y.state]));
+ rows.forEach(r=>{
+  const el=document.createElement("div");el.className="tb-row "+r.state;
+  const w=document.createElement("div");w.className="tb-worker";w.setAttribute("aria-hidden","true");
+  w.innerHTML=(r.state==="needs"?'<span class="q-badge">?</span>':"")+workerSvg(r.a,r.state);
+  const info=document.createElement("div");info.className="tb-info";
+  const top=document.createElement("div");top.className="tb-top";const nb=document.createElement("b");nb.textContent=dn(r.a);top.append(nb);
+  if(r.proj){const x=document.createElement("span");x.textContent="×";const p=document.createElement("span");p.className="proj";p.textContent=r.proj.name;top.append(x,p)}
+  const bd=document.createElement("span");bd.className="badge "+r.state;bd.textContent=r.state==="needs"?"Needs your answer":(STATE_LABEL[r.state]||"Offline");top.append(bd);
+  const t=document.createElement("div");t.className="tb-task";t.textContent=r.what;
+  const h=document.createElement("div");h.className="tb-hint";h.textContent=r.hint;
+  info.append(top,t,h);el.append(w,info);
+  if(r.proj){el.style.cursor="pointer";el.onclick=()=>{setWarView("chat");setProject(r.proj.slug)}}
+  tb.append(el);
+ });
+ const f=document.createElement("div");f.className="tb-empty";f.textContent="Status only — no chat here. Updated "+new Date().toLocaleTimeString([], {timeStyle:"short"});tb.append(f);
+}
+function setWarView(v){
+ warView=v;
+ $("viewChat").classList.toggle("active",v==="chat");$("viewBoard").classList.toggle("active",v==="board");
+ $("viewChat").setAttribute("aria-selected",String(v==="chat"));$("viewBoard").setAttribute("aria-selected",String(v==="board"));
+ $("messages").classList.toggle("hidden",v!=="chat");$("composer").style.display=v==="chat"?"":"none";
+ $("teamBoard").classList.toggle("hidden",v!=="board");
+ paintAgents();
+}
+$("viewChat").onclick=()=>setWarView("chat");$("viewBoard").onclick=()=>setWarView("board");
+setInterval(()=>{if(me&&!document.hidden)paintAgents()},60000);
 const PUSH_API=`${SUPABASE_URL}/functions/v1/muse-chat-push-v1`;
 let pushSubscription=null,pushBusy=false,pushLastSync=0,pushSyncedSocial=false;
 function pushSupported(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:"}
