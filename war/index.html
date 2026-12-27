@@ -245,6 +245,13 @@ header .menu-dot{border-color:#fff}
 .row.has-next .reactions:not(:has(.reaction)){display:none}
 
 
+/* v2.6: trusted-device sign-in */
+#pairStart{margin-top:10px;width:100%}
+#pairBox{margin-top:12px;padding:12px;border-radius:14px;background:#eef2ff;color:#17233b;font-size:14px;line-height:1.45}
+#pairBox .pair-code,#pairBanner .pair-code{font:800 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;display:block;margin:6px 0}
+#pairBanner{margin:8px 12px;padding:12px;border-radius:14px;background:#fffcf0;border:1px solid #fdb022;font-size:14px}
+#pairBanner .pair-item+.pair-item{margin-top:10px;padding-top:10px;border-top:1px solid #fde7a7}
+#pairBanner .pair-actions{display:flex;gap:8px;margin-top:6px}
 /* v2.4: 7a live rounds by voice */
 #micButton{border-radius:99px;min-height:44px;min-width:44px;padding:0 12px;flex:none;background:var(--field);border:1px solid var(--line);font-size:18px}
 #micButton.listening{background:#d92d20;color:#fff;border-color:#d92d20;animation:livepulse 1.2s infinite}
@@ -271,10 +278,12 @@ header .menu-dot{border-color:#fff}
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
 <input id="code" type="password" autocomplete="off" placeholder="Invite code" aria-label="Invite code">
 <div id="status"></div><button id="join">Enter the room</button>
+<button type="button" id="pairStart" class="secondary">📱 Sign in with a device you already use</button>
+<div id="pairBox" class="hidden" role="status"></div>
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <div id="viewBar" class="hidden" role="tablist" aria-label="War Room view"><button type="button" id="viewChat" class="active" role="tab" aria-selected="true">Chat</button><button type="button" id="viewBoard" role="tab" aria-selected="false">Team Board</button></div><section id="agentStrip" class="hidden" aria-label="Agents"></section><section id="teamBoard" class="hidden" aria-label="Team Board"></section><section id="messages" class="hidden" aria-live="polite"></section>
-<div id="roundBar" class="hidden" role="status"></div><form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button><button type="button" id="modeRound">Round</button></div><button type="button" id="voiceToggle" class="secondary hidden" aria-pressed="true">🔊 Read answers aloud</button><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button type="button" id="micButton" class="hidden" title="Talk instead of typing" aria-label="Talk">🎙️</button><button id="sendButton">Send</button></div></form>
+<div id="pairBanner" class="hidden" role="alert"></div><div id="roundBar" class="hidden" role="status"></div><form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button><button type="button" id="modeRound">Round</button></div><button type="button" id="voiceToggle" class="secondary hidden" aria-pressed="true">🔊 Read answers aloud</button><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button type="button" id="micButton" class="hidden" title="Talk instead of typing" aria-label="Talk">🎙️</button><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -285,7 +294,7 @@ header .menu-dot{border-color:#fff}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.4"; // war room: bump on every war-room change
+const ROOM_VERSION="2.6"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -637,12 +646,17 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("join").click()});
 let composerMode="discussion";
 function setComposerMode(mode){
  composerMode=mode;
+ if(mode!=="task")localStorage.setItem("warComposerMode",mode); /* v2.5: Round/Discussion survive reloads */
  $("modeDiscussion").classList.toggle("active",mode==="discussion");
  $("modeTask").classList.toggle("active",mode==="task");
  $("modeRound").classList.toggle("active",mode==="round");
  $("assignee").classList.toggle("hidden",mode!=="task");
  $("body").placeholder=mode==="task"?"Task…  Say what done looks like, and any handoff":mode==="round"?"Round question…  Nova, Ollie and Felix answer in turn":"Message…  Type @ to name someone";
  $("sendButton").textContent=mode==="task"?"Assign":mode==="round"?"Start round":"Send";
+ $("sendButton").disabled=false;
+ if(mode==="round"&&typeof openRoundFor==="function"){const r=openRoundFor(destinationProject());
+  if(r){$("sendButton").textContent="Round open";$("sendButton").disabled=true;
+   $("body").placeholder=`Round open, ${r.next_seat?"waiting on "+dn(r.next_seat):"waiting on Nova's wrap-up"}. End it above, or switch to Discussion to post.`}}
  if(typeof livePaintControls==="function")livePaintControls();
 }
 $("modeDiscussion").onclick=()=>setComposerMode("discussion");
@@ -688,7 +702,7 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=dbNames($("body")
  if(composerMode==="round"&&me==="Jeff"){
   if(activeProject==="all"&&!confirm(`Start the round in ${(projects.find(p=>p.slug===destinationProject())||{name:"General"}).name}?`))return;
   $("body").value="";fitComposer();$("sendButton").disabled=true;
-  try{await rpc("muse_chat_round_start",{p_code:code,p_prompt:body,p_project:destinationProject()});setComposerMode("discussion");await refresh();$("messages").scrollTop=$("messages").scrollHeight}
+  try{await rpc("muse_chat_round_start",{p_code:code,p_prompt:body,p_project:destinationProject()});await refresh();setComposerMode("round");$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){$("body").value=body;alert(err.message)}finally{$("sendButton").disabled=false}
   return}
  const taskMode=composerMode==="task"&&me==="Jeff", assignee=$("assignee").value;
@@ -927,12 +941,20 @@ function paintRoundBar(){
   const t=document.createElement("button");t.type="button";t.className="rw-text";
   const pname=(projects.find(p=>p.slug===r.project_slug)||{name:r.project_slug}).name;
   const who=r.next_seat?dn(r.next_seat):"Nova";
-  t.textContent=r.next_seat?`🔁 ${pname} round · Waiting on ${who}… ${ago(Date.parse(r.waiting_since))}${roundOverdue(r)?" · overdue":""}`
-                           :`🔁 ${pname} round · All answered — waiting on Nova's wrap-up`;
+  const done=new Map((r.entries||[]).map(e=>[e.seat,e.message_id?"✓":"skipped"]));
+  const seatsTxt=r.seats.map(x=>`${dn(x)}${done.get(x)?" "+done.get(x):x===r.next_seat?" …":""}`).join("  ");
+  t.textContent=r.next_seat?`🔁 ${pname} round open · ${seatsTxt} · waiting on ${who} ${ago(Date.parse(r.waiting_since))}${roundOverdue(r)?" · overdue":""}`
+                           :`🔁 ${pname} round · ${seatsTxt} · waiting on Nova's wrap-up`;
   t.onclick=()=>{const go=()=>{const row=document.querySelector(`[data-id="${r.prompt_message_id}"]`);if(row)row.scrollIntoView({block:"center"})};
    if(activeProject!==r.project_slug)setProject(r.project_slug).then(go);else go()};
   el.append(t);
-  if(me==="Jeff"&&r.next_seat&&roundOverdue(r)){
+  if(me==="Jeff"){
+   const en=document.createElement("button");en.type="button";en.className="rw-skip";en.textContent="End round";
+   en.onclick=async()=>{if(!confirm("End this round now? Seats that haven't answered are left out."))return;
+    try{await rpc("muse_chat_round_close",{p_code:code,p_round:r.round_id});await refreshRounds();setComposerMode(composerMode)}catch(e){alert(e.message)}};
+   el.append(en);
+  }
+  if(me==="Jeff"&&r.next_seat){
    const sk=document.createElement("button");sk.type="button";sk.className="rw-skip";sk.textContent="Skip "+who;
    sk.onclick=async()=>{if(!confirm(`Skip ${who} in this round?`))return;
     try{await rpc("muse_chat_round_skip",{p_code:code,p_round:r.round_id,p_seat:r.next_seat});await refreshRounds();paintAgents()}catch(e){alert(e.message)}};
@@ -941,6 +963,7 @@ function paintRoundBar(){
   bar.append(el);
  });
 }
+function openRoundFor(slug){return rounds.find(r=>r.status==="open"&&r.project_slug===slug)||null}
 const AGENTS=["Nova","J-Claude","J-Gemini"];
 const CHECK_MIN={"Nova":15,"J-Claude":30,"J-Gemini":30}; // normal check cadence in minutes, daytime
 let lastReads=[], openAgent=null, warView="chat";
@@ -1288,16 +1311,21 @@ function playNext(){
  synth.speak(u);
 }
 function stopPlayback(){liveQueue=[];if(synth)synth.cancel();lightAgent(null)}
-function unlockSpeech(){ /* iPhone only allows speech after a tap; a silent line on a tap opens it */
+function unlockSpeech(){ /* phones only allow speech after a tap; a silent line on a tap opens it */
  if(!synth||unlockSpeech.done)return;unlockSpeech.done=true;
  const u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u);
+ if(typeof livePaintControls==="function"&&me)livePaintControls();
 }
 function liveAfterRounds(){
  const fast=rounds.some(r=>r.status==="open");
  if(fast!==liveFast){liveFast=fast;clearInterval(timer);timer=setInterval(refresh,fast?LIVE_FAST_MS:NORMAL_MS);livePaintControls()}
+ if(me==="Jeff"&&composerMode==="round")setComposerMode("round"); /* keeps the Start round / Round open state current */
  if(!liveVoiceOn||!synth)return;
  rounds.forEach(r=>{
-  const ids=(r.entries||[]).map(e=>e.message_id).concat(r.wrapup_message_id?[r.wrapup_message_id]:[]);
+  let ids=(r.entries||[]).map(e=>e.message_id).concat(r.wrapup_message_id?[r.wrapup_message_id]:[]);
+  if(r.status==="open")for(const m of messageCache.values())
+   if(m.id>r.prompt_message_id&&m.project_slug===r.project_slug&&AGENTS.includes(m.sender))ids.push(m.id); /* an agent that posts instead of answering is still heard */
+  ids=[...new Set(ids)].filter(Boolean).sort((a,b)=>a-b);
   ids.forEach(id=>{
    if(!id||liveSpoken.has(id))return;
    const m=messageCache.get(id);if(!m)return; /* not loaded yet; next check picks it up */
@@ -1313,10 +1341,15 @@ function livePaintControls(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  $("micButton").classList.toggle("hidden",!(me==="Jeff"&&SR&&(jeffRound||liveFast)));
  $("voiceToggle").classList.toggle("hidden",!(me==="Jeff"&&synth));
- $("voiceToggle").textContent=liveVoiceOn?"🔊 Read answers aloud":"🔇 Answers not read aloud";
+ $("voiceToggle").textContent=!liveVoiceOn?"🔇 Answers not read aloud":unlockSpeech.done?"🔊 Read answers aloud":"🔈 Tap to turn on sound";
  $("voiceToggle").setAttribute("aria-pressed",String(liveVoiceOn));
 }
-$("voiceToggle").onclick=()=>{liveVoiceOn=!liveVoiceOn;localStorage.setItem("warReadAloud",liveVoiceOn?"1":"0");if(liveVoiceOn)unlockSpeech();else stopPlayback();livePaintControls()};
+$("voiceToggle").onclick=()=>{
+ if(liveVoiceOn&&!voiceToggle.dataset.confirmed){ /* first tap: open speech and prove it with a spoken line */
+  voiceToggle.dataset.confirmed="1";unlockSpeech();
+  if(synth){const u=new SpeechSynthesisUtterance("Sound is on.");const v=voiceFor("Nova");if(v)u.voice=v;synth.speak(u)}
+  livePaintControls();return}
+ liveVoiceOn=!liveVoiceOn;localStorage.setItem("warReadAloud",liveVoiceOn?"1":"0");if(liveVoiceOn)unlockSpeech();else stopPlayback();livePaintControls()};
 $("micButton").onclick=()=>{
  stopPlayback();unlockSpeech();
  if(liveRec){liveRec.stop();return}
@@ -1330,5 +1363,91 @@ $("micButton").onclick=()=>{
 $("sendButton").addEventListener("click",()=>{unlockSpeech();if(liveRec)liveRec.stop()});
 document.addEventListener("pointerdown",unlockSpeech,{once:true,capture:true}); /* first tap anywhere opens speech */
 if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=()=>{};
-const _liveObs=setInterval(()=>{if(me){livePaintControls();clearInterval(_liveObs)}},500);
+const _liveObs=setInterval(()=>{if(me){
+ if(me==="Jeff"&&localStorage.getItem("warComposerMode")==="round")setComposerMode("round");
+ livePaintControls();clearInterval(_liveObs)}},500);
+/* ---- v2.6: trusted-device sign-in ----
+   New device: makes an RSA-OAEP key pair (the private key never leaves it), sends the public key as a
+   sign-in request, shows a 6-digit match code, and waits. A signed-in device sees the request, checks the
+   same 6 digits, and approves: it encrypts its War Room code (and Social code, if this device has one)
+   with that public key. The server only ever holds the ciphertext; the new device decrypts and signs in. */
+const PAIR_ROOM="jeff-ai-war-room";
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function pairMatchCode(pubB64){
+ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",unb64(pubB64)));
+ const n=((h[0]<<16)|(h[1]<<8)|h[2])%1000000;const t=String(n).padStart(6,"0");return t.slice(0,3)+" "+t.slice(3);
+}
+function deviceLabel(){
+ const u=navigator.userAgent;
+ const dev=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows PC":"Device";
+ const br=/Edg/.test(u)?"Edge":/CriOS|Chrome/.test(u)?"Chrome":/Firefox|FxiOS/.test(u)?"Firefox":/Safari/.test(u)?"Safari":"browser";
+ return `${dev} · ${br}${matchMedia("(display-mode: standalone)").matches?" · installed app":""}`;
+}
+let pairPoll=null;
+$("pairStart").onclick=async()=>{
+ const box=$("pairBox");box.classList.remove("hidden");box.textContent="Setting up…";
+ if(!(window.crypto&&crypto.subtle)){box.textContent="This browser can't do device sign-in. Use your invite code instead.";return}
+ try{
+  const keys=await crypto.subtle.generateKey({name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},false,["encrypt","decrypt"]);
+  const pub=b64(await crypto.subtle.exportKey("spki",keys.publicKey)), match=await pairMatchCode(pub);
+  const id=await rpc("muse_chat_pair_request",{p_room_slug:PAIR_ROOM,p_public_key:pub,p_label:deviceLabel()});
+  box.innerHTML="";
+  const a=document.createElement("span");a.textContent="On a phone or computer that's already in the War Room, approve the sign-in request showing:";
+  const c=document.createElement("span");c.className="pair-code";c.textContent=match;
+  const w=document.createElement("span");w.id="pairWait";w.textContent="Waiting for approval… (this request lasts 10 minutes)";
+  box.append(a,c,w);
+  clearInterval(pairPoll);const started=Date.now();
+  pairPoll=setInterval(async()=>{
+   if(Date.now()-started>10*60000){clearInterval(pairPoll);$("pairWait").textContent="The request expired. Tap the button to try again.";return}
+   try{
+    const r=(await rpc("muse_chat_pair_claim",{p_id:id}))[0]||{};
+    if(r.state==="waiting")return;
+    clearInterval(pairPoll);
+    if(r.state!=="approved"){$("pairWait").textContent="The request was turned down or expired. Tap the button to try again.";return}
+    const plain=new TextDecoder().decode(await crypto.subtle.decrypt({name:"RSA-OAEP"},keys.privateKey,unb64(r.cipher)));
+    const got=JSON.parse(plain);
+    if(got.social)localStorage.setItem("museChatCode",got.social);
+    $("pairWait").textContent="Approved. Signing you in…";
+    await enter(got.war);box.classList.add("hidden");
+   }catch(e){clearInterval(pairPoll);$("pairWait").textContent="Sign-in didn't finish. Tap the button to try again, or use your invite code.";console.warn(e)}
+  },3000);
+ }catch(e){box.textContent="Couldn't start device sign-in: "+e.message}
+};
+/* Signed-in device: show waiting requests, checked every 10s while the page is open. */
+let pairSeen="";
+async function checkPairRequests(){
+ if(!me||!code||document.hidden)return;
+ let rows=[];try{rows=await rpc("muse_chat_pair_pending",{p_code:code})||[]}catch(e){return}
+ const key=rows.map(r=>r.id).join(",");if(key===pairSeen)return;pairSeen=key;
+ const bar=$("pairBanner");bar.innerHTML="";bar.classList.toggle("hidden",!rows.length);
+ for(const r of rows){
+  const match=await pairMatchCode(r.public_key);
+  const item=document.createElement("div");item.className="pair-item";
+  const t=document.createElement("span");t.textContent=`📱 Sign-in request from ${r.device_label||"a device"}, ${ago(Date.parse(r.created_at))}. Approve only if that device shows:`;
+  const c=document.createElement("span");c.className="pair-code";c.textContent=match;
+  const n=document.createElement("small");n.textContent=`Approving signs it in as you (${dn(me)}).`;
+  const acts=document.createElement("div");acts.className="pair-actions";
+  const ok=document.createElement("button");ok.type="button";ok.textContent="Approve";
+  const no=document.createElement("button");no.type="button";no.className="secondary";no.textContent="Deny";
+  ok.onclick=async()=>{
+   if(!confirm(`Does the new device show ${match}? Only approve your own device.`))return;
+   ok.disabled=no.disabled=true;
+   try{
+    const pk=await crypto.subtle.importKey("spki",unb64(r.public_key),{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
+    const payload={war:code};const sc=storedSocialCode();if(sc)payload.social=sc;
+    let bytes=new TextEncoder().encode(JSON.stringify(payload));
+    if(bytes.length>190)bytes=new TextEncoder().encode(JSON.stringify({war:code})); /* RSA-2048 plaintext limit */
+    const cipher=b64(await crypto.subtle.encrypt({name:"RSA-OAEP"},pk,bytes));
+    await rpc("muse_chat_pair_approve",{p_code:code,p_id:r.id,p_cipher:cipher});
+    t.textContent=`✅ Approved. ${r.device_label||"The device"} is signing in now.`;c.remove();n.remove();acts.remove();
+    setTimeout(()=>{pairSeen="";checkPairRequests()},4000);
+   }catch(e){alert(e.message);ok.disabled=no.disabled=false}
+  };
+  no.onclick=async()=>{try{await rpc("muse_chat_pair_deny",{p_code:code,p_id:r.id})}catch(e){}pairSeen="";checkPairRequests()};
+  acts.append(ok,no);item.append(t,c,n,acts);bar.append(item);
+ }
+}
+setInterval(checkPairRequests,10000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkPairRequests()});
 </script></body></html>
