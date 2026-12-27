@@ -245,6 +245,12 @@ header .menu-dot{border-color:#fff}
 .row.has-next .reactions:not(:has(.reaction)){display:none}
 
 
+/* v2.4: 7a live rounds by voice */
+#micButton{border-radius:99px;min-height:44px;min-width:44px;padding:0 12px;flex:none;background:var(--field);border:1px solid var(--line);font-size:18px}
+#micButton.listening{background:#d92d20;color:#fff;border-color:#d92d20;animation:livepulse 1.2s infinite}
+#voiceToggle{font-size:12px;padding:5px 10px;border-radius:99px}
+.agent-card.speaking{border-color:#12b76a;box-shadow:0 0 0 3px rgba(18,183,106,.35);animation:livepulse 1.2s infinite}
+@keyframes livepulse{50%{box-shadow:0 0 0 6px rgba(18,183,106,.12)}}
 /* v2.3: rounds + sessions */
 .round-tag{display:inline-block;margin:2px 0 6px;padding:2px 9px;border-radius:99px;background:#eef2ff;color:#3538cd;font-size:11px;font-weight:800;letter-spacing:.02em}
 .msg.mine .round-tag{background:rgba(255,255,255,.16);color:#fff}
@@ -268,7 +274,7 @@ header .menu-dot{border-color:#fff}
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <div id="viewBar" class="hidden" role="tablist" aria-label="War Room view"><button type="button" id="viewChat" class="active" role="tab" aria-selected="true">Chat</button><button type="button" id="viewBoard" role="tab" aria-selected="false">Team Board</button></div><section id="agentStrip" class="hidden" aria-label="Agents"></section><section id="teamBoard" class="hidden" aria-label="Team Board"></section><section id="messages" class="hidden" aria-live="polite"></section>
-<div id="roundBar" class="hidden" role="status"></div><form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button><button type="button" id="modeRound">Round</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<div id="roundBar" class="hidden" role="status"></div><form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button><button type="button" id="modeRound">Round</button></div><button type="button" id="voiceToggle" class="secondary hidden" aria-pressed="true">🔊 Read answers aloud</button><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option value="J-Claude">Ollie</option><option value="J-Gemini">Felix</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button type="button" id="micButton" class="hidden" title="Talk instead of typing" aria-label="Talk">🎙️</button><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -279,7 +285,7 @@ header .menu-dot{border-color:#fff}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="2.3"; // war room: bump on every war-room change
+const ROOM_VERSION="2.4"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -637,6 +643,7 @@ function setComposerMode(mode){
  $("assignee").classList.toggle("hidden",mode!=="task");
  $("body").placeholder=mode==="task"?"Task…  Say what done looks like, and any handoff":mode==="round"?"Round question…  Nova, Ollie and Felix answer in turn":"Message…  Type @ to name someone";
  $("sendButton").textContent=mode==="task"?"Assign":mode==="round"?"Start round":"Send";
+ if(typeof livePaintControls==="function")livePaintControls();
 }
 $("modeDiscussion").onclick=()=>setComposerMode("discussion");
 $("modeTask").onclick=()=>setComposerMode("task");
@@ -888,6 +895,7 @@ async function refreshRounds(){
   rounds=r||[];agentStatus=st||[];
  }catch(e){console.warn(e)}
  markRoundMessages();paintRoundBar();if(typeof paintAgents==="function")paintAgents();
+ if(typeof liveAfterRounds==="function")liveAfterRounds();
 }
 function roundRoleOf(id){
  for(const r of rounds){
@@ -996,7 +1004,7 @@ function paintAgents(){
  const cards=document.createElement("div");cards.className="strip-cards";
  AGENTS.forEach(a=>{
   const s=sig[a], c=document.createElement("button");c.type="button";
-  c.className="agent-card "+s.state+(s.needs?" needs":"")+(openAgent===a?" open":"");
+  c.className="agent-card "+s.state+(s.needs?" needs":"")+(openAgent===a?" open":"")+(typeof liveSpeaking!=="undefined"&&liveSpeaking===a?" speaking":"");
   c.setAttribute("aria-expanded",String(openAgent===a));
   const av=document.createElement("span");av.className="agent-ava";av.append(avatarFor(a,""));
   const who=document.createElement("span");who.className="who";
@@ -1247,5 +1255,80 @@ if(new URLSearchParams(location.search).has("refreshed")){
  t.textContent="Refreshed \u2014 Room version "+ROOM_VERSION;document.body.append(t);setTimeout(()=>t.remove(),3500);
 }
 
-
+/* ---- v2.4: 7a live rounds by voice (free browser speech, no paid service) ----
+   Live = any open round. While live: the page checks every 1.5s, and each round answer
+   and Nova's wrap-up is read aloud in arrival order, one built-in voice per agent, with
+   that agent's card lit. Jeff's mic fills the composer; tapping it also stops playback.
+   Only round posts that arrive after this page loaded are spoken, so old rounds never replay. */
+const LIVE_FAST_MS=1500, NORMAL_MS=5000, liveLoadedAfter=Date.now();
+let liveFast=false, liveSpeaking=null, liveQueue=[], liveSpoken=new Set(), liveRec=null;
+let liveVoiceOn=localStorage.getItem("warReadAloud")!=="0";
+const synth=window.speechSynthesis||null;
+const VOICE_PREFS={"Nova":["Samantha","Google US English","Microsoft Aria","Karen","Victoria"],
+ "J-Claude":["Daniel","Google UK English Male","Microsoft Guy","Arthur","Alex"],
+ "J-Gemini":["Fred","Rishi","Google UK English Female","Microsoft Jenny","Moira","Tessa"]};
+const VOICE_TUNE={"Nova":{pitch:1.05,rate:1.02},"J-Claude":{pitch:.95,rate:1},"J-Gemini":{pitch:1.15,rate:1.05}};
+function voiceFor(a){
+ if(!synth)return null;
+ const en=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+ for(const n of VOICE_PREFS[a]||[]){const v=en.find(v=>v.name.indexOf(n)===0);if(v)return v}
+ return en.length?en[(AGENTS.indexOf(a)+en.length)%en.length]:null;
+}
+function speakable(t){
+ return showNames(t).replace(/```[\s\S]*?```/g," ").replace(/https?:\/\/\S+/g,"link")
+  .replace(/[*_#>`~|]/g,"").replace(/\s*—\s*(Nova|Ollie|Felix)\s*$/,"").replace(/\s+/g," ").trim().slice(0,1500);
+}
+function lightAgent(a){liveSpeaking=a;if(typeof paintAgents==="function")paintAgents()}
+function playNext(){
+ if(!synth||synth.speaking||!liveQueue.length)return;
+ const {sender,text}=liveQueue.shift(), u=new SpeechSynthesisUtterance(text);
+ const v=voiceFor(sender);if(v)u.voice=v;Object.assign(u,VOICE_TUNE[sender]||{});
+ u.onstart=()=>lightAgent(sender);
+ u.onend=u.onerror=()=>{lightAgent(null);setTimeout(playNext,250)};
+ synth.speak(u);
+}
+function stopPlayback(){liveQueue=[];if(synth)synth.cancel();lightAgent(null)}
+function unlockSpeech(){ /* iPhone only allows speech after a tap; a silent line on a tap opens it */
+ if(!synth||unlockSpeech.done)return;unlockSpeech.done=true;
+ const u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u);
+}
+function liveAfterRounds(){
+ const fast=rounds.some(r=>r.status==="open");
+ if(fast!==liveFast){liveFast=fast;clearInterval(timer);timer=setInterval(refresh,fast?LIVE_FAST_MS:NORMAL_MS);livePaintControls()}
+ if(!liveVoiceOn||!synth)return;
+ rounds.forEach(r=>{
+  const ids=(r.entries||[]).map(e=>e.message_id).concat(r.wrapup_message_id?[r.wrapup_message_id]:[]);
+  ids.forEach(id=>{
+   if(!id||liveSpoken.has(id))return;
+   const m=messageCache.get(id);if(!m)return; /* not loaded yet; next check picks it up */
+   liveSpoken.add(id);
+   if(Date.parse(m.created_at)<liveLoadedAfter||m.sender===me)return;
+   const text=speakable(m.body);if(text)liveQueue.push({sender:m.sender,text});
+  });
+ });
+ playNext();
+}
+function livePaintControls(){
+ const jeffRound=me==="Jeff"&&composerMode==="round";
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ $("micButton").classList.toggle("hidden",!(me==="Jeff"&&SR&&(jeffRound||liveFast)));
+ $("voiceToggle").classList.toggle("hidden",!(me==="Jeff"&&synth));
+ $("voiceToggle").textContent=liveVoiceOn?"🔊 Read answers aloud":"🔇 Answers not read aloud";
+ $("voiceToggle").setAttribute("aria-pressed",String(liveVoiceOn));
+}
+$("voiceToggle").onclick=()=>{liveVoiceOn=!liveVoiceOn;localStorage.setItem("warReadAloud",liveVoiceOn?"1":"0");if(liveVoiceOn)unlockSpeech();else stopPlayback();livePaintControls()};
+$("micButton").onclick=()=>{
+ stopPlayback();unlockSpeech();
+ if(liveRec){liveRec.stop();return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ const rec=new SR(), box=$("body"), before=box.value?box.value.replace(/\s*$/," "):"";
+ rec.lang="en-US";rec.interimResults=true;rec.continuous=true;
+ rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;box.value=before+t;fitComposer()};
+ rec.onend=rec.onerror=()=>{liveRec=null;$("micButton").classList.remove("listening");$("micButton").setAttribute("aria-label","Talk")};
+ try{rec.start();liveRec=rec;$("micButton").classList.add("listening");$("micButton").setAttribute("aria-label","Stop listening")}catch(e){liveRec=null}
+};
+$("sendButton").addEventListener("click",()=>{unlockSpeech();if(liveRec)liveRec.stop()});
+document.addEventListener("pointerdown",unlockSpeech,{once:true,capture:true}); /* first tap anywhere opens speech */
+if(synth&&"onvoiceschanged" in synth)synth.onvoiceschanged=()=>{};
+const _liveObs=setInterval(()=>{if(me){livePaintControls();clearInterval(_liveObs)}},500);
 </script></body></html>
